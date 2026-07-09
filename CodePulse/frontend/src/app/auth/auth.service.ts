@@ -1,0 +1,42 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private api = "http://localhost:8080/api/auth";
+
+  constructor(private http: HttpClient) {}
+
+  login(data: any) {
+    return this.http.post<any>(`${this.api}/login`, data);
+  }
+
+  register(data: any) {
+    return this.http.post<any>(`${this.api}/register`, data);
+  }
+
+  // Sauvegarder le token
+  saveToken(token: string) {
+    localStorage.setItem("token", token);
+  }
+
+  // Récupérer le token
+  getToken(): string | null {
+    return localStorage.getItem("token");
+  }
+
+  // Déconnexion
+  logout() {
+    localStorage.removeItem("token");
+  }
+
+  // Vérifier si connecté
+  isLoggedIn(): boolean {
+    return this.getToken() != null;
+  }
+}

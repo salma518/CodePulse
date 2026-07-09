@@ -1,0 +1,95 @@
+/* Fond de la page */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+}
+
+/* Conteneur principal */
+.login-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Carte de connexion */
+.login-card {
+  background: white;
+  width: 380px;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo / Titre */
+.login-card h2 {
+  text-align: center;
+  color: #1E3A8A;
+  margin-bottom: 30px;
+}
+
+/* Label */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Champs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+/* Focus */
+input:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+/* Bouton */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2563EB;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover */
+button:hover {
+  background: #1D4ED8;
+}
+
+/* Lien */
+a {
+  color: #2563EB;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Texte du bas */
+.bottom-text {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+}
