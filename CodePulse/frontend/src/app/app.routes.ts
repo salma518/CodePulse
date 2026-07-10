@@ -1,31 +1,58 @@
 import { Routes } from '@angular/router';
-import {LoginComponent} from './auth/login/login';
-import {RegisterComponent} from './auth/register/register';
+import {Login} from './auth/login/login';
+import {Register} from './auth/register/register';
 import {authGuard} from './auth/auth-guard';
-import {DashboardComponent} from './dashboard/dashboard';
+
+import {ManagerDashboardComponent} from './dashboard/manager-dashboard/manager-dashboard';
+import {CodingChallengeComponent} from './components/coding-challenge/coding-challenge';
+import {CandidatDashboard} from './dashboard/candidat-dashboard/candidat-dashboard';
+import {CollaborateurDashboard} from './dashboard/collaborateur-dashboard/collaborateur-dashboard';
+import {AdminChallengeDashboard} from './dashboard/admin-challenge-dashboard/admin-challenge-dashboard';
+import {AdminFeedbackDashboard} from './dashboard/admin-feedback-dashboard/admin-feedback-dashboard';
 
 
 export const routes: Routes = [
 
   {
     path:'',
-    component:LoginComponent
+    component:Login
   },
 
   {
     path:'login',
-    component:LoginComponent
+    component:Login
   },
 
   {
     path:'register',
-    component:RegisterComponent
+    component:Register
   },
 
   {
-    path:'dashboard',
-    component:DashboardComponent,
-    canActivate:[authGuard]
+    path: 'manager-dashboard',
+    component: ManagerDashboardComponent
+  },
+
+  {
+    path: 'candidat-dashboard',
+    component: CandidatDashboard
+  },
+
+  {
+    path: 'collaborateur-dashboard',
+    component: CollaborateurDashboard
+  },
+
+  {
+    path: 'admin-challenge-dashboard',
+    component: AdminChallengeDashboard
+  },
+
+  {
+    path: 'admin-feedback-dashboard',
+    component: AdminFeedbackDashboard
   }
+
+
 
 ];

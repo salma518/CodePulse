@@ -28,7 +28,7 @@ public class AuthService {
                 .prenom(request.getPrenom())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.MANAGER_RH) // rôle par défaut
+                .role(Role.ADMIN_FEEDBACK) // rôle par défaut
                 .build();
 
         utilisateurRepository.save(utilisateur);

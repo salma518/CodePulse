@@ -1,0 +1,23 @@
+<h2>Liste des Coding Challenges</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>Titre</th>
+    <th>Niveau</th>
+    <th>Durée</th>
+    <th>Score</th>
+  </tr>
+  </thead>
+
+  <tbody>
+    @for (challenge of challenges; track challenge.id) {
+      <tr>
+        <td>{{ challenge.titre }}</td>
+        <td>{{ challenge.niveau }}</td>
+        <td>{{ challenge.duree }}</td>
+        <td>{{ challenge.score }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

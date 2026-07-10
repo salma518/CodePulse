@@ -33,4 +33,6 @@ public class Notification {
     @JoinColumn(name = "challenge_id")
     private CodingChallenge challenge;
 
+    private String message;
+
 }

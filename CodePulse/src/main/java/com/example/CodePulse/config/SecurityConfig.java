@@ -1,6 +1,5 @@
 package com.example.CodePulse.config;
 
-
 import com.example.CodePulse.security.JwtAuthenticationFilter;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -18,34 +17,25 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-
         http
-
+                .cors(cors -> {})
                 .csrf(csrf->csrf.disable())
-
                 .authorizeHttpRequests(auth->auth
-
-                        .requestMatchers("/api/auth/**",
+                        .requestMatchers(
+                                "/api/auth/**",
                                 "/swagger-ui/**",
+                                "/api/integration/**",
                                 "/v3/api-docs/**")
-
                         .permitAll()
-
                         .anyRequest()
-
                         .authenticated()
 
                 )
-
                 .sessionManagement(session->
-
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-
                 )
-
                 .addFilterBefore(jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class);
-
         return http.build();
 
     }

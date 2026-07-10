@@ -10,7 +10,7 @@ import { AuthService } from '../auth.service';
   templateUrl: './register.html',
   styleUrl: './register.css'
 })
-export class RegisterComponent {
+export class Register {
 
   registerRequest = {
 
