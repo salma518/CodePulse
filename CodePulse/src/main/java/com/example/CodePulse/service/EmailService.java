@@ -2,34 +2,117 @@ package com.example.CodePulse.service;
 
 import com.example.CodePulse.entity.CodingChallenge;
 import com.example.CodePulse.entity.Utilisateur;
+import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.context.Context;
 
 @Service
 @RequiredArgsConstructor
 public class EmailService {
 
     private final JavaMailSender mailSender;
+    private final TemplateEngine templateEngine;
 
     public void sendFeedbackEmail(Utilisateur utilisateur,
                                   CodingChallenge challenge) {
 
-        SimpleMailMessage message = new SimpleMailMessage();
+        try {
 
-        message.setTo(utilisateur.getEmail());
+            Context context = new Context();
 
-        message.setSubject("Feedback - Challenge terminé");
+            context.setVariable("title", "Challenge terminé");
 
-        message.setText(
-                "Bonjour " + utilisateur.getNom() + ",\n\n"
-                        + "Vous avez terminé le challenge : "
-                        + challenge.getTitre() + ".\n\n"
-                        + "Merci de compléter votre feedback en cliquant sur le lien suivant :\n\n"
-                        + "http://localhost:4200/login?challengeId=" + challenge.getId()
-        );
+            context.setVariable("prenom", utilisateur.getPrenom());
 
-        mailSender.send(message);
+            context.setVariable(
+                    "message",
+                    "Vous avez terminé votre challenge. Merci de compléter votre questionnaire de satisfaction."
+            );
+
+            context.setVariable("challenge", challenge.getTitre());
+
+            context.setVariable(
+                    "url",
+                    "http://localhost:4200/login?challengeId="
+                            + challenge.getChallengeId()
+            );
+
+            String html =
+                    templateEngine.process("mail-template", context);
+
+            MimeMessage mimeMessage =
+                    mailSender.createMimeMessage();
+
+            MimeMessageHelper helper =
+                    new MimeMessageHelper(mimeMessage, true, "UTF-8");
+
+            helper.setTo(utilisateur.getEmail());
+
+            helper.setSubject("Feedback - Challenge terminé");
+
+            helper.setText(html, true);
+
+            mailSender.send(mimeMessage);
+
+        } catch (Exception e) {
+
+            throw new RuntimeException(e);
+
+        }
+
+    }
+
+    public void sendReminderEmail(Utilisateur utilisateur,
+                                  CodingChallenge challenge) {
+
+        try {
+
+            Context context = new Context();
+
+            context.setVariable("title", "Rappel Feedback");
+
+            context.setVariable("prenom", utilisateur.getPrenom());
+
+            context.setVariable(
+                    "message",
+                    "Nous n'avons pas encore reçu votre questionnaire de satisfaction. Merci de prendre quelques minutes pour le compléter."
+            );
+
+            context.setVariable("challenge", challenge.getTitre());
+
+            context.setVariable(
+                    "url",
+                    "http://localhost:4200/login?challengeId="
+                            + challenge.getChallengeId()
+            );
+
+            String html =
+                    templateEngine.process("mail-template", context);
+
+            MimeMessage mimeMessage =
+                    mailSender.createMimeMessage();
+
+            MimeMessageHelper helper =
+                    new MimeMessageHelper(mimeMessage, true, "UTF-8");
+
+            helper.setTo(utilisateur.getEmail());
+
+            helper.setSubject("Rappel - Feedback CodePulse");
+
+            helper.setText(html, true);
+
+            mailSender.send(mimeMessage);
+
+        } catch (Exception e) {
+
+            throw new RuntimeException(e);
+
+        }
+
     }
 }

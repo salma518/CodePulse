@@ -2,7 +2,12 @@ export interface CodingChallenge {
   id: number;
   titre: string;
   description: string;
-  niveau: string;
+  tag: string;
   duree: number;
-  score: number;
+  codeUrl: string;
+  parameter: boolean;
+  score?: number;
+  dateCompletion: string;
+
+
 }

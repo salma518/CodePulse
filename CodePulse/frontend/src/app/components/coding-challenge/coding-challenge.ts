@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {CommonModule, JsonPipe} from '@angular/common';
 import { CodingChallenge } from '../../models/coding-challenge';
 import { CodingChallengeService } from '../../services/coding-challenge.service';
 
@@ -14,30 +14,45 @@ export class CodingChallengeComponent implements OnInit {
 
   challenges: CodingChallenge[] = [];
 
-  constructor(private service: CodingChallengeService) {}
+  loading: boolean = true;
+
+  errorMessage: string = '';
+
+  constructor(private challengeService: CodingChallengeService) {}
 
   ngOnInit(): void {
 
-    this.service.getAll().subscribe({
+    console.log("CODING COMPONENT");
+    this.loadChallenges();
+
+  }
+
+  loadChallenges(): void {
+
+    this.challengeService.getAll().subscribe({
 
       next: (data) => {
 
-        console.log(data);
+        console.log('Challenges reçus :', data);
 
         this.challenges = data;
 
+        this.loading = false;
+
       },
 
-      error: (err) => {
+      error: (error) => {
 
-        console.error(err);
+        console.error(error);
+
+        this.errorMessage = "Impossible de charger les challenges.";
+
+        this.loading = false;
 
       }
 
     });
 
-
-
-
   }
+
 }

@@ -1,1 +1,38 @@
-<p>feedback works!</p>
+<h2>Questionnaire de satisfaction</h2>
+
+<p>{{message}}</p>
+
+<form (ngSubmit)="envoyer()">
+
+  <label>Note</label>
+
+  <select [(ngModel)]="noteGlobale" name="note">
+
+    <option [value]="1">1</option>
+    <option [value]="2">2</option>
+    <option [value]="3">3</option>
+    <option [value]="4">4</option>
+    <option [value]="5">5</option>
+
+  </select>
+
+  <br><br>
+
+  <label>Commentaire</label>
+
+  <textarea
+    rows="6"
+    name="commentaire"
+    [(ngModel)]="commentaire">
+
+</textarea>
+
+  <br><br>
+
+  <button type="submit">
+
+    Envoyer
+
+  </button>
+
+</form>

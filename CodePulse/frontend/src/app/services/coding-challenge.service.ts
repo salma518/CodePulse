@@ -13,6 +13,9 @@ export class CodingChallengeService {
   constructor(private http: HttpClient) {}
 
   getAll(): Observable<CodingChallenge[]> {
+
     return this.http.get<CodingChallenge[]>(this.apiUrl);
+
   }
+
 }

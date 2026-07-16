@@ -1,23 +1,60 @@
-<h2>Liste des Coding Challenges</h2>
+<div class="challenge-container">
 
-<table>
-  <thead>
-  <tr>
-    <th>Titre</th>
-    <th>Niveau</th>
-    <th>Durée</th>
-    <th>Score</th>
-  </tr>
-  </thead>
+  @if(challenges.length === 0){
 
-  <tbody>
-    @for (challenge of challenges; track challenge.id) {
-      <tr>
-        <td>{{ challenge.titre }}</td>
-        <td>{{ challenge.niveau }}</td>
-        <td>{{ challenge.duree }}</td>
-        <td>{{ challenge.score }}</td>
-      </tr>
+    <p>Aucun challenge disponible.</p>
+
+  }
+
+  @else{
+
+    @for(challenge of challenges; track challenge){
+
+      <div class="challenge-card">
+
+        <h3>{{challenge.titre}}</h3>
+
+        <p>{{challenge.description}}</p>
+
+        <hr>
+
+        <p>
+          <strong>Tag :</strong>
+          {{challenge.tag}}
+        </p>
+
+        <p>
+          <strong>Durée :</strong>
+          {{challenge.duree}} min
+        </p>
+
+        <p>
+          <strong>Code :</strong>
+          {{challenge.codeUrl}}
+        </p>
+
+        <p>
+          <strong>Parameter :</strong>
+
+          @if(challenge.parameter){
+            Oui
+          } @else {
+            Non
+          }
+
+        </p>
+
+        <p>
+          <strong>Date :</strong>
+
+          {{ challenge.dateCompletion }}
+
+        </p>
+
+      </div>
+
     }
-  </tbody>
-</table>
+
+  }
+
+</div>

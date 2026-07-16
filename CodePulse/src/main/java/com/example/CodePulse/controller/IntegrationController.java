@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/integration")
 @RequiredArgsConstructor
@@ -14,12 +16,12 @@ public class IntegrationController {
     private final IntegrationService integrationService;
 
     @PostMapping("/challenge-completed")
-    public ResponseEntity<String> receiveChallenge(
-            @RequestBody ChallengeCompletedRequest request){
+    public ResponseEntity<String> receiveChallenges(
+            @RequestBody List<ChallengeCompletedRequest> requests) {
 
-        integrationService.processChallenge(request);
+       requests.forEach(integrationService::processChallenge);
 
-        return ResponseEntity.ok("Challenge reçu avec succès");
+        return ResponseEntity.ok("Intégration réalisée");
 
     }
 

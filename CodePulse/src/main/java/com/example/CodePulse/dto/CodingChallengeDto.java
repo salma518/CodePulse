@@ -10,9 +10,11 @@ public class CodingChallengeDto {
     private Long id;
     private String titre;
     private String description;
-    private String niveau;
+    private String tag;
     private Integer duree;
-    private Double score;
+    private String codeUrl;
+    private Boolean parameter;
     private LocalDateTime dateCompletion;
+
 
 }

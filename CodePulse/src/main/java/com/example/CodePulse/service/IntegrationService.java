@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -22,41 +24,91 @@ public class IntegrationService {
 
     public void processChallenge(ChallengeCompletedRequest request) {
 
-        log.info("===== Début intégration Coding Challenge =====");
+        log.info("========== Début Intégration ==========");
 
-        // 1. Recherche de l'utilisateur
+        // Recherche de l'utilisateur
         Utilisateur utilisateur = utilisateurRepository
                 .findByEmail(request.getUser().getEmail())
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "Utilisateur introuvable : "
-                                        + request.getUser().getEmail()));
+                .orElseThrow(() -> new RuntimeException(
+                        "Utilisateur introuvable : " + request.getUser().getEmail()));
 
         log.info("Utilisateur trouvé : {}", utilisateur.getEmail());
 
-        // 2. Mapping DTO -> Entity
         CodingChallengeDto dto = request.getChallenge();
 
-        CodingChallenge challenge = CodingChallenge.builder()
-                .titre(dto.getTitre())
-                .description(dto.getDescription())
-                .niveau(dto.getNiveau())
-                .duree(dto.getDuree())
-                .score(dto.getScore())
-                .dateCompletion(dto.getDateCompletion())
-                .build();
+        // Recherche du challenge
+        CodingChallenge challenge = codingChallengeRepository
+                .findByChallengeId(dto.getId())
+                .orElse(null);
 
-        // 3. Sauvegarde
+        boolean nouveauChallenge = false;
+
+        if (challenge == null) {
+
+            challenge = new CodingChallenge();
+
+            challenge.setChallengeId(dto.getId());
+
+            // Initialisation des rappels
+            challenge.setReminderSent(false);
+            challenge.setReminderSentAt(null);
+
+            nouveauChallenge = true;
+
+            log.info("Nouveau challenge détecté");
+
+        } else {
+
+            log.info("Challenge déjà existant : mise à jour");
+
+        }
+
+        // Mise à jour des informations
+        challenge.setTitre(dto.getTitre());
+        challenge.setDescription(dto.getDescription());
+        challenge.setTag(dto.getTag());
+        challenge.setDuree(dto.getDuree());
+        challenge.setCodeUrl(dto.getCodeUrl());
+        challenge.setParameter(dto.getParameter());
+
+        challenge.setDateCompletion(
+                dto.getDateCompletion() != null
+                        ? dto.getDateCompletion()
+                        : LocalDateTime.now()
+        );
+
+        challenge.setUtilisateur(utilisateur);
+
         codingChallengeRepository.save(challenge);
-
-        notificationService.createNotification(utilisateur, challenge);
-        emailService.sendFeedbackEmail(utilisateur, challenge);
 
         log.info("Challenge enregistré : {}", challenge.getTitre());
 
+        // Notification et email uniquement lors de la première intégration
+        if (nouveauChallenge) {
 
+            notificationService.createNotification(utilisateur, challenge);
 
-        log.info("===== Fin intégration =====");
+            log.info("Notification créée");
+
+            try {
+
+                emailService.sendFeedbackEmail(utilisateur, challenge);
+
+                log.info("Email envoyé à {}", utilisateur.getEmail());
+
+            } catch (Exception e) {
+
+                log.error("Erreur lors de l'envoi de l'email : {}", e.getMessage());
+
+            }
+        } else {
+
+            log.info("Aucun email ni notification (challenge déjà existant)");
+
+        }
+
+        log.info("========== Fin Intégration ==========");
+
     }
 
 }

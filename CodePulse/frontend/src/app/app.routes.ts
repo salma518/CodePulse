@@ -9,7 +9,7 @@ import {CandidatDashboard} from './dashboard/candidat-dashboard/candidat-dashboa
 import {CollaborateurDashboard} from './dashboard/collaborateur-dashboard/collaborateur-dashboard';
 import {AdminChallengeDashboard} from './dashboard/admin-challenge-dashboard/admin-challenge-dashboard';
 import {AdminFeedbackDashboard} from './dashboard/admin-feedback-dashboard/admin-feedback-dashboard';
-
+import {FeedbackComponent} from './components/feedback/feedback';
 
 export const routes: Routes = [
 
@@ -49,10 +49,9 @@ export const routes: Routes = [
   },
 
   {
-    path: 'admin-feedback-dashboard',
-    component: AdminFeedbackDashboard
+    path: 'feedback/:challengeId',
+    component: FeedbackComponent,
+    canActivate:[authGuard]
   }
-
-
 
 ];

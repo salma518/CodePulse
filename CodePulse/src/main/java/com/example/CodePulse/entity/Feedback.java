@@ -44,7 +44,8 @@ public class Feedback {
     @JoinColumn(name = "challenge_id")
     private CodingChallenge challenge;
 
-    @OneToMany(mappedBy = "feedback", cascade = CascadeType.ALL)
+    @Builder.Default
+    @OneToMany(mappedBy = "feedback", cascade = CascadeType.ALL, orphanRemoval = true) //facilite la supp des re^ponse lorsqu un feedback est supp
     private List<ReponseFeedback> reponses = new ArrayList<>();
 
 }
