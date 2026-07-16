@@ -1,0 +1,50 @@
+<h2>Challenges reçus depuis CodingChallenge</h2>
+
+<div *ngIf="loading">
+  Chargement...
+</div>
+
+
+<div *ngIf="!loading && challenges.length === 0">
+  Aucun challenge reçu.
+</div>
+
+<table *ngIf="!loading && challenges.length > 0" border="1">
+
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Titre</th>
+    <th>Description</th>
+    <th>Tag</th>
+    <th>Durée</th>
+    <th>Code URL</th>
+    <th>Parameter</th>
+    <th>Date</th>
+  </tr>
+  </thead>
+
+  <tbody>
+
+  <tr *ngFor="let challenge of challenges">
+
+    <td>{{ challenge.id }}</td>
+    <td>{{ challenge.titre }}</td>
+    <td>{{ challenge.description }}</td>
+    <td>{{ challenge.tag }}</td>
+    <td>{{ challenge.duree }} min</td>
+    <td>{{ challenge.codeUrl }}</td>
+
+    <td>
+      {{ challenge.parameter ? 'Oui' : 'Non' }}
+    </td>
+
+    <td>
+      {{ challenge.dateCompletion }}
+    </td>
+
+  </tr>
+
+  </tbody>
+
+</table>

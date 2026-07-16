@@ -1,0 +1,40 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h2>CodePulse</h2>
+
+    <form (ngSubmit)="login()">
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        [(ngModel)]="loginRequest.email"
+        name="email"
+        placeholder="Entrer votre email"
+        required>
+
+      <label>Mot de passe</label>
+
+      <input
+        type="password"
+        [(ngModel)]="loginRequest.password"
+        name="password"
+        placeholder="Entrer votre mot de passe"
+        required>
+
+      <button type="submit">
+        Se connecter
+      </button>
+
+    </form>
+
+    <div class="bottom-text">
+      Vous n'avez pas de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </div>
+
+  </div>
+
+</div>

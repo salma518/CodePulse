@@ -1,0 +1,63 @@
+<div class="register-container">
+
+  <h2>Créer un compte</h2>
+
+  <form (ngSubmit)="register()">
+
+    <div>
+      <label>Nom</label><br>
+      <input
+        type="text"
+        [(ngModel)]="registerRequest.nom"
+        name="nom"
+        required>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Prénom</label><br>
+      <input
+        type="text"
+        [(ngModel)]="registerRequest.prenom"
+        name="prenom"
+        required>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Email</label><br>
+      <input
+        type="email"
+        [(ngModel)]="registerRequest.email"
+        name="email"
+        required>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Mot de passe</label><br>
+      <input
+        type="password"
+        [(ngModel)]="registerRequest.password"
+        name="password"
+        required>
+    </div>
+
+    <br>
+
+    <button type="submit">
+      S'inscrire
+    </button>
+
+  </form>
+
+  <br>
+
+  <a routerLink="/login">
+    Déjà un compte ? Se connecter
+  </a>
+
+</div>
