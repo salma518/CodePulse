@@ -1,0 +1,134 @@
+<div class="table-card">
+
+  <div class="table-header">
+
+    <h3>
+
+      Derniers feedbacks
+
+    </h3>
+
+    <button
+      routerLink="/manager/feedbacks"
+      class="btn-all">
+
+      Voir tout
+
+    </button>
+
+  </div>
+
+  @if(feedbacks.length === 0){
+
+    <div class="empty">
+
+      <i class="fa-solid fa-comments"></i>
+
+      <h4>
+
+        Aucun feedback disponible
+
+      </h4>
+
+    </div>
+
+  }
+
+  @else {
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Candidat</th>
+
+        <th>Challenge</th>
+
+        <th>Note</th>
+
+        <th>Statut</th>
+
+        <th>Date</th>
+        <th>Action</th>
+
+        <th></th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(feedback of feedbacks; track feedback.id){
+
+          <tr>
+
+            <td>
+
+              {{feedback.candidat}}
+
+            </td>
+
+            <td>
+
+              {{feedback.challenge}}
+
+            </td>
+
+            <td>
+
+              <div class="rating">
+
+                <i class="fa-solid fa-star"></i>
+
+                {{feedback.noteGlobale}}
+
+              </div>
+
+            </td>
+
+            <td>
+
+                        <span
+                          class="badge"
+                          [class.green]="feedback.statut==='SOUMIS'"
+                          [class.orange]="feedback.statut==='EN_COURS'"
+                          [class.red]="feedback.statut==='NON_SOUMIS'">
+
+                            {{feedback.statut}}
+
+                        </span>
+
+            </td>
+
+            <td>
+
+              {{feedback.createdAt | date:'dd/MM/yyyy'}}
+
+            </td>
+
+            <td>
+
+              <button
+                class="btn-view"
+                [routerLink]="['/manager/feedbacks', feedback.id]">
+
+                <i class="fa-solid fa-eye"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+</div>

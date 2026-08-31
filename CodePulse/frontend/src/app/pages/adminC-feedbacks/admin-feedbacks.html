@@ -1,0 +1,177 @@
+<div class="page">
+
+  <div class="page-header">
+
+    <h1>Feedbacks</h1>
+
+    <p>
+
+      Consultez tous les feedbacks des candidats.
+
+    </p>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="card success">
+
+      <h2>{{submitted}}</h2>
+
+      <span>Soumis</span>
+
+    </div>
+
+    <div class="card warning">
+
+      <h2>{{draft}}</h2>
+
+      <span>En cours</span>
+
+    </div>
+
+    <div class="card secondary">
+
+      <h2>{{pending}}</h2>
+
+      <span>Non soumis</span>
+
+    </div>
+
+  </div>
+
+  <div class="toolbar">
+
+    <input
+
+      [(ngModel)]="search"
+      (input)="onSearch()"
+
+      placeholder="Rechercher..."
+
+    >
+
+    <select [(ngModel)]="filter"  (change)="onFilter()">
+
+
+      <option value="ALL">Tous</option>
+
+      <option value="SOUMIS">Soumis</option>
+
+      <option value="EN_COURS">En cours</option>
+
+      <option value="NON_SOUMIS">Non soumis</option>
+
+    </select>
+
+  </div>
+
+  @if(loading){
+
+    <div class="loading">
+
+      Chargement...
+
+    </div>
+
+  }@else{
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Challenge</th>
+
+        <th>Candidat</th>
+
+        <th>Date</th>
+
+        <th>Statut</th>
+
+        <th></th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(feedback of feedbacks;track feedback.id){
+
+          <tr>
+
+            <td>
+
+              {{feedback.challenge}}
+
+            </td>
+
+            <td>
+
+              {{feedback.candidat}}
+
+            </td>
+            <td>
+
+              {{feedback.createdAt | date:'dd/MM/yyyy'}}
+
+            </td>
+
+            <td>
+
+                        <span
+
+                          class="badge"
+
+                          [ngClass]="{
+
+                            success:feedback.statut==='SOUMIS',
+
+                            warning:feedback.statut==='EN_COURS',
+
+                            secondary:feedback.statut==='NON_SOUMIS'
+                        }">
+
+                            {{feedback.statut}}
+
+                        </span>
+
+            </td>
+
+            <td>
+
+              <button
+
+                class="view"
+
+                (click)="showDetail(feedback)">
+
+                <i class="fa-solid fa-eye"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+    <app-pagination
+
+      [page]="page"
+      [size]="size"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      (pageChange)="changePage($event)"
+      (sizeChange)="changeSize($event)">
+
+    </app-pagination>
+
+  }
+
+</div>

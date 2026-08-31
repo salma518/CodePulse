@@ -1,0 +1,135 @@
+<div class="detail-page">
+
+  @if(loading){
+
+    <div class="loading">
+
+      <i class="fa-solid fa-spinner fa-spin"></i>
+
+      Chargement...
+
+    </div>
+
+  } @else {
+
+    <div class="header">
+
+      <div>
+
+        <h1>
+
+          {{feedback?.challenge}}
+
+        </h1>
+
+        <p>
+
+          Créé le
+
+          {{feedback?.createdAt | date:'dd/MM/yyyy HH:mm'}}
+
+        </p>
+
+      </div>
+
+      <span class="status">
+
+        {{feedback?.statut}}
+
+      </span>
+
+    </div>
+
+    <!-- Informations -->
+
+    <div class="card">
+
+      <h2>
+
+        Informations
+
+      </h2>
+
+      <div class="row">
+
+        <label>Challenge</label>
+
+        <span>{{feedback?.challenge}}</span>
+
+      </div>
+
+      <div class="row">
+
+        <label>Note globale</label>
+
+        <span>{{feedback?.noteGlobale}} / 10</span>
+
+      </div>
+
+      <div class="row">
+
+        <label>Commentaire</label>
+
+        <p>
+
+          {{feedback?.commentaire}}
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Réponses -->
+
+    <div class="card">
+
+      <h2>
+
+        Mes réponses
+
+      </h2>
+
+      @if(feedback?.reponses?.length){
+
+        @for(reponse of feedback?.reponses;track reponse.questionId){
+
+          <div class="question">
+
+            <h3>
+
+              {{reponse.question}}
+
+            </h3>
+
+            <p>
+
+              {{reponse.valeur}}
+
+            </p>
+
+          </div>
+
+        }
+
+      }
+
+    </div>
+
+    <div class="footer">
+
+      <a
+        routerLink="/candidat/feedbacks"
+        class="back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Retour
+
+      </a>
+
+    </div>
+
+  }
+
+</div>

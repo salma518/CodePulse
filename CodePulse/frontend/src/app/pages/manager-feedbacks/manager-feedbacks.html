@@ -1,0 +1,214 @@
+@if (loading) {
+
+  <div class="loading">
+    <div class="spinner"></div>
+    <span>Chargement du feedback...</span>
+  </div>
+
+} @else {
+
+  <div class="feedback-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="page-header">
+
+      <div class="page-header-left">
+        <span class="eyebrow">Espace manager</span>
+        <h1>
+          <i class="fa-solid fa-comments"></i>
+          Gestion des feedbacks
+        </h1>
+        <p>
+          Consultez et gérez tous les feedbacks des candidats.
+        </p>
+      </div>
+
+
+    </div>
+
+    <!-- ================= KPI ================= -->
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="icon blue">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div class="kpi-info">
+          <span>Total feedbacks</span>
+          <h2>{{feedbacks.length}}</h2>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="icon green">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="kpi-info">
+          <span>Soumis</span>
+          <h2>{{submittedCount}}</h2>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="icon orange">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="kpi-info">
+          <span>En cours</span>
+          <h2>{{draftCount}}</h2>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="icon red">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="kpi-info">
+          <span>Non soumis</span>
+          <h2>{{notSubmittedCount}}</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= FILTRES ================= -->
+
+    <div class="filter-card">
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          placeholder="Rechercher un candidat..."
+          [(ngModel)]="searchText"
+          (input)="onSearch()">
+      </div>
+
+      <select
+        [(ngModel)]="selectedStatus"
+        (change)="onFilter()">
+        <option value="">Tous les statuts</option>
+        <option value="SOUMIS">Soumis</option>
+        <option value="EN_COURS">En cours</option>
+        <option value="NON_SOUMIS">Non soumis</option>
+      </select>
+
+      <button
+        class="reset-btn"
+        (click)="resetFilters()">
+        <i class="fa-solid fa-rotate"></i>
+        Réinitialiser
+      </button>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-card">
+
+      <div class="table-header">
+        <h2>Feedbacks</h2>
+        <span>{{filteredFeedbacks.length}} résultat(s)</span>
+      </div>
+
+      @if(filteredFeedbacks.length === 0){
+
+        <div class="empty">
+          <i class="fa-solid fa-inbox"></i>
+          <h3>Aucun feedback trouvé</h3>
+          <p>Ajustez votre recherche ou vos filtres pour voir d'autres résultats.</p>
+        </div>
+
+      } @else {
+
+        <div class="table-scroll">
+          <table>
+
+            <thead>
+            <tr>
+              <th>Candidat</th>
+              <th>Challenge</th>
+              <th>Note</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+              @for(feedback of filteredFeedbacks; track feedback.id){
+
+                <tr>
+
+                  <td>
+                    <div class="candidate">
+                      <div class="avatar">
+                        {{ feedback.candidat ? feedback.candidat.slice(0,2) : '-' }}
+                      </div>
+                      <span>{{feedback.candidat}}</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    {{feedback.challenge}}
+                  </td>
+
+                  <td>
+                    <div class="rating">
+                      <i class="fa-solid fa-star"></i>
+                      {{feedback.noteGlobale}}
+                    </div>
+                  </td>
+
+                  <td>
+                <span
+                  class="badge"
+                  [class.green]="feedback.statut=='SOUMIS'"
+                  [class.orange]="feedback.statut=='EN_COURS'"
+                  [class.red]="feedback.statut=='NON_SOUMIS'">
+                  {{feedback.statut}}
+                </span>
+                  </td>
+
+                  <td>
+                    {{feedback.createdAt | date:'dd/MM/yyyy'}}
+                  </td>
+
+                  <td>
+                    <div class="actions">
+                      <button class="btn-view" [routerLink]="['/manager/feedbacks', feedback.id]">
+                        <i class="fa-solid fa-eye"></i>
+                        Voir
+                      </button>
+                    </div>
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+          <app-pagination
+
+            [page]="page"
+            [size]="size"
+            [totalPages]="totalPages"
+            [totalElements]="totalElements"
+            (pageChange)="changePage($event)"
+            (sizeChange)="changeSize($event)">
+
+          </app-pagination>
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+}

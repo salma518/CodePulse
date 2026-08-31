@@ -1,0 +1,342 @@
+
+<div class="questions-page">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>Gestion des questions</h2>
+
+      <p>
+        Ajouter, modifier ou archiver les questions du feedback.
+      </p>
+
+    </div>
+
+    <button
+      class="btn-primary"
+      (click)="openAdd()">
+
+      <i class="fa-solid fa-plus"></i>
+
+      Nouvelle question
+
+    </button>
+
+  </div>
+
+  <!-- Barre outils -->
+
+  <div class="toolbar">
+
+    <input
+
+      type="text"
+
+      placeholder="Rechercher une question..."
+
+      (input)="onSearch($any($event.target).value)"
+
+    />
+
+    <select
+      (change)="changeArchive($any($event.target).value === 'all'
+      ? null
+      : $any($event.target).value === 'true')">
+
+      <option value="false">
+        Actives
+      </option>
+
+      <option value="true">
+        Archivées
+      </option>
+
+      <option value="all">
+        Toutes
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Tableau -->
+
+  <table>
+
+    <thead>
+
+    <tr>
+
+      <th>ID</th>
+
+      <th>Question</th>
+
+      <th>Type</th>
+
+      <th>Obligatoire</th>
+
+      <th>Statut</th>
+
+      <th>Actions</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(question of questions; track question.id){
+
+        <tr>
+
+          <td>
+
+            {{question.id}}
+
+          </td>
+
+          <td>
+
+            {{question.libelle}}
+
+          </td>
+
+          <td>
+
+            {{question.type}}
+
+          </td>
+
+          <td>
+
+            @if(question.obligatoire){
+
+              Oui
+
+            }@else{
+
+              Non
+
+            }
+
+          </td>
+
+          <td>
+
+            @if(question.archived){
+
+              <span class="badge archive">
+
+                Archivée
+
+              </span>
+
+            }@else{
+
+              <span class="badge active">
+
+                Active
+
+              </span>
+
+            }
+
+          </td>
+
+          <td class="actions">
+
+            <button
+              class="edit"
+              (click)="openEdit(question)">
+
+              <i class="fa-solid fa-pen"></i>
+
+            </button>
+
+            @if(!question.archived){
+
+              <button
+                class="archive-btn"
+                (click)="archive(question)">
+
+                <i class="fa-solid fa-box-archive"></i>
+
+              </button>
+
+            }@else{
+
+              <button
+                class="restore-btn"
+                (click)="restore(question)">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+              </button>
+
+            }
+
+            @if(question.deletable){
+
+              <button class="delete-btn"
+                      (click)="deleteD(question)">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+
+            }
+
+          </td>
+
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+  <!-- Pagination -->
+
+
+  <div class="pagination-container">
+
+    <div class="page-size">
+
+      <label>Afficher</label>
+
+      <select
+        [(ngModel)]="size"
+        (change)="changePageSize()">
+
+        <option [value]="5">5</option>
+
+        <option [value]="10">10</option>
+
+        <option [value]="20">20</option>
+
+        <option [value]="50">50</option>
+
+      </select>
+
+      <span>éléments</span>
+
+    </div>
+
+    <div class="page-info">
+
+      {{startItem}} - {{endItem}}
+
+      sur
+
+      {{totalElements}}
+
+      éléments
+
+    </div>
+
+    <div class="page-number">
+
+      Page
+
+      {{page + 1}}
+
+      /
+
+      {{totalPages}}
+
+    </div>
+
+    <div class="page-buttons">
+
+      <button
+
+        (click)="previousPage()"
+
+        [disabled]="page==0">
+
+        ◀
+
+      </button>
+
+      <button
+
+        (click)="nextPage()"
+
+        [disabled]="page+1>=totalPages">
+
+        ▶
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal -->
+
+@if(showModal){
+
+  <div class="modal">
+
+    <div class="modal-content">
+
+      <h2>
+
+        @if(editing){
+
+          Modifier une question
+
+        }@else{
+
+          Nouvelle question
+
+        }
+
+      </h2>
+
+      <label>
+
+        Question
+
+      </label>
+
+      <input
+        [(ngModel)]="question.libelle">
+      <label>
+
+        Obligatoire
+
+      </label>
+
+      <input
+        type="checkbox"
+        [(ngModel)]="question.obligatoire">
+
+      <div class="modal-actions">
+
+        <button
+          class="cancel"
+          (click)="closeModal()">
+          Annuler
+
+        </button>
+
+        <button
+          class="save"
+          (click)="save()">
+
+          Enregistrer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

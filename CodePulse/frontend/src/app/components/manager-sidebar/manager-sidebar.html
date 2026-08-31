@@ -1,0 +1,66 @@
+<aside class="sidebar">
+
+  <div class="logo">
+
+    <i class="fa-solid fa-code"></i>
+
+    <div>
+
+      <h2>CodePulse</h2>
+
+      <span>Manager</span>
+
+    </div>
+
+  </div>
+
+  <nav class="menu">
+
+    <a
+      routerLink="/manager/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+
+      <i class="fa-solid fa-chart-line"></i>
+
+      <span>Dashboard</span>
+
+    </a>
+
+    <a
+      routerLink="/manager/feedbacks"
+      routerLinkActive="active">
+
+      <i class="fa-solid fa-comments"></i>
+
+      <span>Feedbacks</span>
+
+    </a>
+
+    <a
+      routerLink="/manager/candidats"
+      routerLinkActive="active">
+
+      <i class="fa-solid fa-users"></i>
+
+      <span>Candidats</span>
+
+    </a>
+
+  </nav>
+
+  <div class="bottom">
+
+    <button
+      class="logout-btn"
+      (click)="logout()">
+
+      <i class="fa-solid fa-right-from-bracket"></i>
+
+      <span>Déconnexion</span>
+
+    </button>
+
+  </div>
+
+</aside>

@@ -1,0 +1,111 @@
+<div
+  class="dropdown"
+  (click)="stopPropagation($event)">
+
+  <div class="dropdown-header">
+
+    <h3>Notifications</h3>
+
+    @if(unread > 0){
+
+      <button
+        class="read-all"
+        (click)="markAllAsRead()">
+
+        Tout marquer comme lu
+
+      </button>
+
+    }
+
+  </div>
+
+  @if(loading){
+
+    <div class="loading">
+
+      <i class="fa-solid fa-spinner fa-spin"></i>
+
+      <span>Chargement...</span>
+
+    </div>
+
+  } @else {
+
+    @if(notifications.length===0){
+
+      <div class="empty">
+
+        <i class="fa-regular fa-bell-slash"></i>
+
+        <p>Aucune notification</p>
+
+      </div>
+
+    } @else {
+
+      <div class="notification-list">
+
+        @for(notification of notifications; track notification.id){
+
+          <div
+            class="notification-item"
+            [class.unread]="notification.statut==='EN_ATTENTE'"
+            (click)="openNotification(notification)" >
+
+            <div class="notification-icon">
+
+              <i class="fa-solid fa-code"></i>
+
+            </div>
+
+            <div class="notification-content">
+
+              <h4>
+
+                {{notification.challengeTitre}}
+
+              </h4>
+
+              <p>
+
+                {{notification.message}}
+
+              </p>
+
+              <span>
+
+                {{notification.dateEnvoi | date:'dd/MM/yyyy HH:mm'}}
+
+               </span>
+
+            </div>
+
+
+
+
+
+          </div>
+
+
+        }
+
+
+      </div>
+
+    }
+
+  }
+  <div class="dropdown-footer">
+
+    <a routerLink="/candidat/notifications"
+    (click)="opened = false">
+
+      Voir toutes les notifications
+      <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+  </div>
+
+</div>

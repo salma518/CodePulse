@@ -1,0 +1,313 @@
+@if (loading) {
+
+  <div class="loading">
+    Chargement du feedback...
+  </div>
+
+
+} @else if (feedback) {
+
+  <div class="detail-page">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="page-header">
+
+      <div>
+
+        <h1>
+          <i class="fa-solid fa-comments"></i>
+          Détail du Feedback
+        </h1>
+
+        <p>
+          Consultation complète du feedback candidat
+        </p>
+
+      </div>
+
+      <button
+        class="btn-back"
+        routerLink="/manager/feedbacks">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Retour
+
+      </button>
+
+    </div>
+
+    <!-- =========================
+         INFOS GENERALES
+    ========================== -->
+
+    <div class="info-grid">
+
+      <div class="info-card">
+
+        <div class="icon">
+
+          <i class="fa-solid fa-user"></i>
+
+        </div>
+
+        <div>
+
+          <span>Candidat</span>
+
+          <h3>{{ feedback.candidat }}</h3>
+
+        </div>
+
+      </div>
+
+      <div class="info-card">
+
+        <div class="icon">
+
+          <i class="fa-solid fa-envelope"></i>
+
+        </div>
+
+        <div>
+
+          <span>Email</span>
+
+          <h3>{{ feedback.email }}</h3>
+
+        </div>
+
+      </div>
+
+      <div class="info-card">
+
+        <div class="icon">
+
+          <i class="fa-solid fa-code"></i>
+
+        </div>
+
+        <div>
+
+          <span>Challenge</span>
+
+          <h3>{{ feedback.challenge }}</h3>
+
+        </div>
+
+      </div>
+
+      <div class="info-card">
+
+        <div class="icon">
+
+          <i class="fa-solid fa-calendar"></i>
+
+        </div>
+
+        <div>
+
+          <span>Date</span>
+
+          <h3>
+
+            {{ feedback.createdAt | date:'dd/MM/yyyy HH:mm' }}
+
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         NOTE + STATUT
+    ========================== -->
+
+    <div class="summary">
+
+      <div class="summary-card">
+
+        <h2>
+
+          <i class="fa-solid fa-star"></i>
+
+          Note globale
+
+        </h2>
+
+        <div class="stars">
+
+          @for(star of [1,2,3,4,5]; track star){
+
+            <i
+              class="fa-solid fa-star"
+              [class.active]="star <= feedback.noteGlobale">
+
+            </i>
+
+          }
+
+        </div>
+
+        <p>
+
+          {{ feedback.noteGlobale }}/5
+
+        </p>
+
+      </div>
+
+      <div class="summary-card">
+
+        <h2>
+
+          <i class="fa-solid fa-circle-info"></i>
+
+          Statut
+
+        </h2>
+
+        <span
+          class="badge"
+          [class.green]="feedback.statut=='SOUMIS'"
+          [class.orange]="feedback.statut=='EN_COURS'"
+          [class.red]="feedback.statut=='NON_SOUMIS'">
+
+                {{ feedback.statut }}
+
+            </span>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         COMMENTAIRE
+    ========================== -->
+
+    <div class="card">
+
+      <div class="card-header">
+
+        <h2>
+
+          <i class="fa-solid fa-message"></i>
+
+          Commentaire Général
+
+        </h2>
+
+      </div>
+
+      <div class="comment-box">
+
+        @if(feedback.commentaire){
+
+          {{ feedback.commentaire }}
+
+        } @else {
+
+          <span class="empty">
+
+                    Aucun commentaire.
+
+                </span>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         REPONSES
+    ========================== -->
+
+    <div class="card">
+
+      <div class="card-header">
+
+        <h2>
+
+          <i class="fa-solid fa-list-check"></i>
+
+          Réponses aux Questions
+
+        </h2>
+
+      </div>
+
+      <div class="responses">
+
+        @for(reponse of feedback.reponses; track reponse.questionId){
+
+          <div class="response-card">
+
+            <div class="question">
+
+              {{ reponse.question }}
+
+            </div>
+
+            <div class="answer">
+
+              @switch(reponse.type){
+
+                @case("NOTE"){
+
+                  <div class="stars small">
+
+                    @for(star of [1,2,3,4,5]; track star){
+
+                      <i
+                        class="fa-solid fa-star"
+                        [class.active]="star <= +reponse.valeur">
+
+                      </i>
+
+                    }
+
+                  </div>
+
+                }
+
+                @case("CHOIX"){
+
+                  <span class="choice">
+
+                                    {{ reponse.valeur }}
+
+                                </span>
+
+                }
+
+                @case("TEXTE"){
+
+                  <div class="text-answer">
+
+                    {{ reponse.valeur }}
+
+                  </div>
+
+                }
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

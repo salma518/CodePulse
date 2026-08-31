@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CodePulse</title>
+</head>
+
+<body style="font-family: Arial, sans-serif;">
+
+    <h2 th:text="${title}"></h2>
+
+    <p>
+        Bonjour <strong th:text="${prenom}"></strong>,
+    </p>
+
+    <p th:text="${message}"></p>
+
+    <p>
+        Challenge :
+        <strong th:text="${challenge}"></strong>
+    </p>
+
+    <p>
+        <a th:href="${url}">
+            Accéder au formulaire
+        </a>
+    </p>
+
+    <br>
+
+    <p>
+        Merci,<br>
+        L'équipe CodePulse
+    </p>
+
+</body>
+
+</html>

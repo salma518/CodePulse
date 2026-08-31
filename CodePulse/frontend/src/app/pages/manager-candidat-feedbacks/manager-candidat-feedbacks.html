@@ -1,0 +1,400 @@
+@if (loading) {
+
+  <div class="loading">
+
+    <i class="fa-solid fa-spinner fa-spin"></i>
+
+    <span>Chargement des feedbacks...</span>
+
+  </div>
+
+} @else {
+
+  <div class="feedback-page">
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <div class="page-header">
+
+      <div>
+
+        <h1>
+
+          <i class="fa-solid fa-comments"></i>
+
+          Feedbacks du candidat
+
+        </h1>
+
+        <p>
+
+          {{ candidatNom }}
+
+        </p>
+
+      </div>
+
+      <div class="header-actions">
+
+        <button
+          class="refresh-btn"
+          (click)="refresh()">
+
+          <i class="fa-solid fa-rotate-right"></i>
+
+          Actualiser
+
+        </button>
+
+        <button
+          class="btn-back"
+          routerLink="/manager/candidats">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Retour
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- KPI -->
+    <!-- ========================================= -->
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+
+        <div class="icon blue">
+
+          <i class="fa-solid fa-comments"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Total feedbacks</span>
+
+          <h2>{{ totalFeedbacks }}</h2>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <div class="icon green">
+
+          <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Soumis</span>
+
+          <h2>{{ submittedCount }}</h2>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <div class="icon orange">
+
+          <i class="fa-solid fa-clock"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>En cours</span>
+
+          <h2>{{ draftCount }}</h2>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <div class="icon red">
+
+          <i class="fa-solid fa-circle-minus"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Non soumis</span>
+
+          <h2>{{ notSubmittedCount }}</h2>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <div class="icon purple">
+
+          <i class="fa-solid fa-star"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Moyenne</span>
+
+          <h2>
+
+            {{ averageNote | number:'1.1-1' }}/5
+
+          </h2>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FILTRE -->
+    <!-- ========================================= -->
+
+    <div class="filter-card">
+
+      <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          placeholder="Rechercher un challenge..."
+          [(ngModel)]="searchText"
+          (input)="onSearch()">
+
+      </div>
+
+      <button
+        class="reset-btn"
+        (click)="resetFilters()">
+
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+
+        Réinitialiser
+
+      </button>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- TABLE -->
+    <!-- ========================================= -->
+
+    <div class="table-card">
+
+      <div class="table-header">
+
+        <h2>
+
+          Liste des feedbacks
+
+        </h2>
+
+        <span>
+
+                {{ totalElements }} feedback(s)
+
+            </span>
+
+      </div>
+
+      <table>
+
+        <thead>
+
+        <tr>
+
+          <th>Challenge</th>
+
+          <th>Note</th>
+
+          <th>Statut</th>
+
+          <th>Date</th>
+
+          <th>Commentaire</th>
+
+          <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for(feedback of feedbacks; track feedback.id){
+
+            <tr>
+
+              <!-- Challenge -->
+
+              <td>
+
+                <strong>
+
+                  {{ feedback.challenge }}
+
+                </strong>
+
+              </td>
+
+              <!-- Note -->
+
+              <td>
+
+                <div class="rating">
+
+                  <i class="fa-solid fa-star"></i>
+
+                  {{ feedback.noteGlobale | number:'1.1-1' }}
+
+                </div>
+
+              </td>
+
+              <!-- Statut -->
+
+              <td>
+
+                @if(feedback.statut === 'SOUMIS'){
+
+                  <span class="badge success">
+
+                                Soumis
+
+                            </span>
+
+                }
+
+                @else if(feedback.statut === 'EN_COURS'){
+
+                  <span class="badge warning">
+
+                                En cours
+
+                            </span>
+
+                }
+
+                @else{
+
+                  <span class="badge danger">
+
+                                Non soumis
+
+                            </span>
+
+                }
+
+              </td>
+
+              <!-- Date -->
+
+              <td>
+
+                {{ feedback.createdAt | date:'dd/MM/yyyy HH:mm' }}
+
+              </td>
+
+              <!-- Commentaire -->
+
+              <td>
+
+                @if(feedback.commentaire){
+
+                  {{ feedback.commentaire }}
+
+                } @else {
+
+                  -
+
+                }
+
+              </td>
+
+              <!-- Action -->
+
+              <td>
+                <button
+                  class="view-btn"
+                  [routerLink]="['/manager/feedbacks', feedback.id]">
+
+                  <i class="fa-solid fa-eye"></i>
+
+                  Voir
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+          @if(feedbacks.length === 0){
+
+            <tr>
+
+              <td colspan="6">
+
+                <div class="empty">
+
+                  <i class="fa-solid fa-comments"></i>
+
+                  <h3>
+
+                    Aucun feedback trouvé
+
+                  </h3>
+
+                  <p>
+
+                    Aucun résultat ne correspond à votre recherche.
+
+                  </p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+      <app-pagination
+
+        [page]="page"
+        [size]="size"
+        [totalPages]="totalPages"
+        [totalElements]="totalElements"
+        (pageChange)="changePage($event)"
+        (sizeChange)="changeSize($event)">
+
+      </app-pagination>
+
+    </div>
+
+  </div>
+
+}

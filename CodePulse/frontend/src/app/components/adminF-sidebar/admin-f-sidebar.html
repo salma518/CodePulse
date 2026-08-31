@@ -1,0 +1,97 @@
+<aside
+  class="sidebar"
+  [class.collapsed]="collapsed">
+
+  <!-- Logo -->
+
+  <div class="logo">
+
+    <div class="logo-icon">
+
+      <i class="fa-solid fa-code"></i>
+
+    </div>
+
+    @if (!collapsed) {
+
+      <div class="logo-text">
+
+        <h2>CodePulse</h2>
+
+        <span>Admin Feedback</span>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- Menu -->
+
+  <nav>
+
+    <a
+      routerLink="/admin-feedback"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:true}">
+
+      <i class="fa-solid fa-chart-line"></i>
+
+      @if (!collapsed) {
+
+        <span>Dashboard</span>
+
+      }
+
+    </a>
+
+    <a
+      routerLink="/admin-feedback/questions"
+      routerLinkActive="active">
+
+      <i class="fa-solid fa-circle-question"></i>
+
+      @if (!collapsed) {
+
+        <span>Questions</span>
+
+      }
+
+    </a>
+
+
+    <a
+      routerLink="/admin-feedback/feedbacks"
+      routerLinkActive="active">
+
+      <i class="fa-solid fa-comments"></i>
+
+      @if(!collapsed){
+
+        <span>Feedbacks</span>
+
+      }
+
+    </a>
+
+  </nav>
+
+  <!-- Footer -->
+
+  <div class="footer">
+
+    <a routerLink="/login">
+
+      <i class="fa-solid fa-right-from-bracket"></i>
+
+      @if (!collapsed) {
+
+        <span>Déconnexion</span>
+
+      }
+
+    </a>
+
+  </div>
+
+</aside>

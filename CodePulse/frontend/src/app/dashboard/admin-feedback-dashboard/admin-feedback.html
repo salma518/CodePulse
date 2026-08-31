@@ -1,0 +1,26 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <app-admin-f-sidebar
+    [collapsed]="sidebarCollapsed">
+  </app-admin-f-sidebar>
+  <!-- Contenu -->
+  <div
+    class="main-content"
+    [class.expanded]="sidebarCollapsed">
+
+    <!-- Header -->
+    <app-admin-f-header
+      (toggleSidebar)="toggleSidebar()">
+    </app-admin-f-header>
+
+    <!-- Contenu des pages -->
+    <div class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </div>
+
+  </div>
+
+</div>

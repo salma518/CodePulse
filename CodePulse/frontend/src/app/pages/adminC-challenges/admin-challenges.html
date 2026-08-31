@@ -1,0 +1,237 @@
+<div class="page">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>Gestion des Challenges</h1>
+
+      <p>
+        Consultez les challenges existants, consultez les feedbacks associés.
+      </p>
+
+    </div>
+
+    <button class="refresh-btn" (click)="refresh()">
+
+      <i class="fa-solid fa-rotate"></i>
+
+      Actualiser
+
+    </button>
+
+  </div>
+
+  <!-- Statistiques -->
+
+  <div class="stats">
+
+    <div class="stat-card total">
+
+      <i class="fa-solid fa-code"></i>
+
+      <div>
+
+        <h2>{{ total }}</h2>
+
+        <span>Total Challenges</span>
+
+      </div>
+
+    </div>
+
+    <div class="stat-card success">
+
+      <i class="fa-solid fa-circle-check"></i>
+
+      <div>
+
+        <h2>{{ completed }}</h2>
+
+        <span>Terminés</span>
+
+      </div>
+
+    </div>
+
+    <div class="stat-card warning">
+
+      <i class="fa-solid fa-hourglass-half"></i>
+
+      <div>
+
+        <h2>{{ pending }}</h2>
+
+        <span>En attente</span>
+
+      </div>
+
+    </div>
+
+    <div class="stat-card info">
+
+      <i class="fa-solid fa-calendar-day"></i>
+
+      <div>
+
+        <h2>{{ today }}</h2>
+
+        <span>Aujourd'hui</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Barre de recherche -->
+
+  <div class="toolbar">
+
+    <div class="search-box">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="text"
+        [(ngModel)]="search"
+        (input)="onSearch()"
+        placeholder="Rechercher un challenge..."
+      >
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+
+  @if(loading){
+
+    <div class="loading">
+
+      <i class="fa-solid fa-spinner fa-spin"></i>
+
+      Chargement des challenges...
+
+    </div>
+
+  } @else {
+
+    <!-- Aucun challenge -->
+
+    @if(challenges.length === 0){
+
+      <div class="empty">
+
+        <i class="fa-regular fa-folder-open"></i>
+
+        <h3>Aucun challenge trouvé</h3>
+
+        <p>
+
+          Aucun challenge ne correspond à votre recherche.
+
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+
+          <tr>
+
+            <th>Challenge</th>
+
+            <th>Technologie</th>
+
+            <th>Durée</th>
+
+            <th>Date</th>
+
+
+
+          </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for(challenge of challenges; track challenge.id){
+
+              <tr>
+
+                <td>
+
+                  <div class="challenge">
+
+                    <strong>
+
+                      {{ challenge.titre }}
+
+                    </strong>
+
+                    <small>
+
+                      {{ challenge.description }}
+
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <td>
+
+                  <span class="tag">
+
+                    {{ challenge.tag }}
+
+                  </span>
+
+                </td>
+
+                <td>
+
+                  {{ challenge.duree }} min
+
+                </td>
+
+                <td>
+
+                  {{ challenge.dateCompletion | date:'dd/MM/yyyy' }}
+
+                </td>
+
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+        <app-pagination
+
+          [page]="page"
+          [size]="size"
+          [totalPages]="totalPages"
+          [totalElements]="totalElements"
+          (pageChange)="changePage($event)"
+          (sizeChange)="changeSize($event)">
+
+        </app-pagination>
+
+      </div>
+
+    }
+
+  }
+
+</div>

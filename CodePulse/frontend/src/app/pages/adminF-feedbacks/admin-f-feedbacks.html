@@ -1,0 +1,312 @@
+<div class="feedback-page">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>Gestion des feedbacks</h2>
+
+      <p>
+        Consulter les feedbacks soumis par les candidats.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Barre outils -->
+
+  <div class="toolbar">
+
+    <input
+      type="text"
+      placeholder="Rechercher un candidat..."
+      (input)="onSearch($any($event.target).value)"
+    >
+
+    <select
+      (change)="changeStatus($any($event.target).value)">
+
+      <option value="">
+        Tous les statuts
+      </option>
+
+      <option value="EN_COURS">
+        Brouillon
+      </option>
+
+      <option value="SOUMIS">
+        Soumis
+      </option>
+
+      <option value="NON_SOUMIS">
+        Non Soumis
+      </option>
+
+    </select>
+
+    <!-- Sélection automatique -->
+
+    <button
+      type="button"
+      class="send-btn"
+      (click)="sendSelectedEmails()"
+      [disabled]="selectedChallengeIds.size === 0">
+
+      Envoyer les emails
+      ({{ selectedChallengeIds.size }})
+
+    </button>
+
+  </div>
+
+
+  <!-- Tableau unique -->
+
+  <table>
+
+    <thead>
+
+    <tr>
+
+      <!-- Checkbox globale -->
+
+      <th>
+
+        <input
+          type="checkbox"
+          [checked]="allEligibleSelected()"
+          [indeterminate]="someEligibleSelected()"
+          (change)="toggleAllEligible($any($event.target).checked)"
+        >
+
+      </th>
+
+      <th>ID</th>
+
+      <th>Candidat</th>
+
+      <th>Challenge</th>
+
+      <th>Note</th>
+
+      <th>Statut</th>
+
+      <th>Date</th>
+
+      <th>Actions</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(feedback of feedbacks; track feedback.id){
+
+        <tr>
+
+          <!-- Checkbox -->
+
+          <td>
+
+            @if(isEligible(feedback)) {
+
+              <input
+                type="checkbox"
+                [checked]="isSelected(feedback)"
+                (change)="toggleSelection(
+                  feedback,
+                  $any($event.target).checked
+                )"
+              >
+
+            }
+
+          </td>
+
+          <td>
+            {{feedback.id}}
+          </td>
+
+          <td>
+            {{feedback.candidat}}
+          </td>
+
+          <td>
+            {{feedback.challenge}}
+          </td>
+
+          <td>
+
+            @if(feedback.noteGlobale != null){
+
+              {{feedback.noteGlobale}} / 5
+
+            } @else {
+
+              -
+
+            }
+
+          </td>
+
+          <td>
+
+            @if(feedback.statut=="SOUMIS"){
+
+              <span class="badge active">
+                Soumis
+              </span>
+
+            } @else if (feedback.statut=="EN_COURS") {
+
+              <span class="badge archive">
+                Brouillon
+              </span>
+
+            } @else {
+
+              <span class="badge nonSoumis">
+                Non soumis
+              </span>
+
+            }
+
+          </td>
+
+          <td>
+            {{feedback.createdAt}}
+          </td>
+
+          <td>
+
+            <button
+              class="view-btn"
+              (click)="openFeedback(feedback.id)">
+
+              <i class="fa-solid fa-eye"></i>
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+
+  <!-- Pagination -->
+
+  <app-pagination
+    [page]="page"
+    [size]="size"
+    [totalPages]="totalPages"
+    [totalElements]="totalElements"
+    (pageChange)="changePage($event)"
+    (sizeChange)="changeSize($event)">
+
+  </app-pagination>
+
+</div>
+
+
+<!-- Modal -->
+
+@if(showModal){
+
+  <div class="modal">
+
+    <div class="modal-content detail-modal">
+
+      <div class="modal-header">
+
+        <h2>
+          Détail du feedback
+        </h2>
+
+        <button
+          class="close-btn"
+          (click)="closeModal()">
+
+          ✕
+
+        </button>
+
+      </div>
+
+      @if(selectedFeedback){
+
+        <div class="detail-info">
+
+          <div>
+            <strong>Candidat :</strong>
+            {{selectedFeedback.candidat}}
+          </div>
+
+          <div>
+            <strong>Challenge :</strong>
+            {{selectedFeedback.challenge}}
+          </div>
+
+          <div>
+            <strong>Note :</strong>
+            {{selectedFeedback.noteGlobale}} / 5
+          </div>
+
+          <div>
+            <strong>Statut :</strong>
+            {{selectedFeedback.statut}}
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h3>
+          Réponses du candidat
+        </h3>
+
+        @for(answer of selectedFeedback.reponses; track answer.question){
+
+          <div class="answer-card">
+
+            <div class="question">
+              {{answer.question}}
+            </div>
+
+            <div class="answer">
+              {{answer.valeur}}
+            </div>
+
+          </div>
+
+        }
+
+        @if(selectedFeedback.commentaire){
+
+          <hr>
+
+          <h3>
+            Commentaire général
+          </h3>
+
+          <div class="commentaire">
+            {{selectedFeedback.commentaire}}
+          </div>
+
+        }
+
+      }
+
+    </div>
+
+  </div>
+
+}

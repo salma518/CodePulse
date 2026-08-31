@@ -1,0 +1,811 @@
+<div class="users-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header">
+
+    <div>
+      <h1>
+        {{ showArchived ? 'Utilisateurs archivés' : 'Utilisateurs' }}
+      </h1>
+
+      <p>
+        {{
+          showArchived
+            ? 'Consultez et restaurez les utilisateurs archivés.'
+            : 'Gestion des utilisateurs de CodePulse'
+        }}
+      </p>
+    </div>
+
+    <div class="header-actions">
+
+      @if (!showArchived) {
+
+        <button
+          type="button"
+          class="archive-view-button"
+          (click)="showArchivedUsers()"
+        >
+          📦 Utilisateurs archivés
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="openCreateModal()"
+        >
+          + Ajouter un utilisateur
+        </button>
+
+      } @else {
+
+        <button
+          type="button"
+          class="back-button"
+          (click)="showActiveUsers()"
+        >
+          ← Utilisateurs actifs
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= FILTRES ================= -->
+
+  <div class="filters">
+
+    <div class="search-box">
+
+      <span>⌕</span>
+
+      <input
+        type="text"
+        [(ngModel)]="search"
+        (keyup.enter)="onSearch()"
+        [placeholder]="
+          showArchived
+            ? 'Rechercher un utilisateur archivé...'
+            : 'Rechercher par nom, prénom ou email...'
+        "
+      />
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedRole"
+      (change)="onRoleChange()"
+    >
+
+      <option value="">
+        Tous les rôles
+      </option>
+
+      <option value="MANAGER_RH">
+        Manager RH
+      </option>
+
+      <option value="ADMIN_FEEDBACK">
+        Admin Feedback
+      </option>
+
+      <option value="ADMIN_CHALLENGE">
+        Admin Challenge
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="search-button"
+      (click)="onSearch()"
+      [disabled]="loading"
+    >
+      Rechercher
+    </button>
+
+  </div>
+
+
+  <!-- ================= MESSAGES ================= -->
+
+  @if (successMessage) {
+
+    <div class="success-message">
+      <span class="message-icon">✓</span>
+      {{ successMessage }}
+    </div>
+
+  }
+
+
+  @if (error) {
+
+    <div class="error-message">
+
+      <span>
+        {{ error }}
+      </span>
+
+      <button
+        type="button"
+        (click)="showArchived ? loadArchivedUsers() : loadUsers()"
+      >
+        Réessayer
+      </button>
+
+    </div>
+
+  }
+
+
+  <!-- ================= LOADING ================= -->
+
+  @if (loading) {
+
+    <div class="loading-card">
+
+      <div class="loader"></div>
+
+      {{
+        showArchived
+          ? 'Chargement des utilisateurs archivés...'
+          : 'Chargement des utilisateurs...'
+      }}
+
+    </div>
+
+  }
+
+
+  <!-- ================= TABLE ================= -->
+
+  @if (!loading && !error) {
+
+    <div class="table-card">
+
+      <!-- TABLE HEADER -->
+
+      <div class="table-top">
+
+        <div>
+
+          <h2>
+            {{
+              showArchived
+                ? 'Comptes archivés'
+                : 'Liste des utilisateurs'
+            }}
+          </h2>
+
+          <span class="total-count">
+            {{ totalElements }}
+            {{
+              totalElements > 1
+                ? 'utilisateurs'
+                : 'utilisateur'
+            }}
+          </span>
+
+        </div>
+
+        @if (showArchived) {
+
+          <div class="archive-info">
+            📦 Les utilisateurs archivés ne sont plus visibles
+            dans la liste principale.
+          </div>
+
+        }
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+          <tr>
+
+            <th>Nom</th>
+
+            <th>Prénom</th>
+
+            <th>Email</th>
+
+            <th>Rôle</th>
+
+            <th>Statut</th>
+
+            <th>Challenges</th>
+
+            <th>Feedbacks</th>
+
+            <th>Performance</th>
+
+            <th>Actions</th>
+
+          </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (
+              user of users;
+              track user.id
+              ) {
+
+              <tr
+                [class.archived-row]="showArchived"
+              >
+
+                <!-- NOM -->
+
+                <td>
+
+                  <strong>
+                    {{ user.nom }}
+                  </strong>
+
+                </td>
+
+
+                <!-- PRENOM -->
+
+                <td>
+                  {{ user.prenom }}
+                </td>
+
+
+                <!-- EMAIL -->
+
+                <td>
+
+                <span class="email">
+                  {{ user.email }}
+                </span>
+
+                </td>
+
+
+                <!-- ROLE -->
+
+                <td>
+
+                <span class="role-badge">
+
+                  {{ formatRole(user.role) }}
+
+                </span>
+
+                </td>
+
+
+                <!-- STATUT -->
+
+                <td>
+
+                  @if (showArchived) {
+
+                    <span class="status archived">
+                    Archivé
+                  </span>
+
+                  } @else {
+
+                    @if (isActive(user)) {
+
+                      <span class="status active">
+                      Actif
+                    </span>
+
+                    } @else {
+
+                      <span class="status inactive">
+                      Inactif
+                    </span>
+
+                    }
+
+                  }
+
+                </td>
+
+
+                <!-- CHALLENGES -->
+
+                <td>
+
+                <span class="number-value">
+                  {{ user.totalChallenges ?? 0 }}
+                </span>
+
+                </td>
+
+
+                <!-- FEEDBACKS -->
+
+                <td>
+
+                <span class="number-value">
+                  {{ user.totalFeedbacks ?? 0 }}
+                </span>
+
+                </td>
+
+
+                <!-- PERFORMANCE -->
+
+                <td>
+
+                <span class="performance">
+
+                  {{ user.performance ?? 0 | number:'1.0-1' }}
+
+                </span>
+
+                </td>
+
+
+                <!-- ACTIONS -->
+
+                <td>
+
+                  <div class="actions">
+
+                    @if (showArchived) {
+
+                      <!-- RESTAURER -->
+
+                      <button
+                        type="button"
+                        class="restore"
+                        [disabled]="
+                        actionLoadingId === user.id
+                      "
+                        (click)="restoreUser(user)"
+                      >
+
+                        @if (
+                          actionLoadingId === user.id
+                          ) {
+
+                          Restauration...
+
+                        } @else {
+
+                          ↩ Restaurer
+
+                        }
+
+                      </button>
+
+                    } @else {
+
+                      <!-- MODIFIER -->
+
+                      <button
+                        type="button"
+                        class="edit"
+                        (click)="openEditModal(user)"
+                      >
+                        Modifier
+                      </button>
+
+
+                      <!-- ACTIVATION -->
+
+                      <button
+                        type="button"
+                        class="activate"
+                        [disabled]="
+                        user.role === 'RESPONSABLE'
+                        || actionLoadingId === user.id
+                      "
+                        (click)="toggleActivation(user)"
+                      >
+
+                        @if (
+                          actionLoadingId === user.id
+                          ) {
+
+                          ...
+
+                        } @else {
+
+                          {{
+                            isActive(user)
+                              ? 'Désactiver'
+                              : 'Activer'
+                          }}
+
+                        }
+
+                      </button>
+
+
+                      <!-- ARCHIVER -->
+
+                      @if (
+                        user.role !== 'RESPONSABLE'
+                        ) {
+
+                        <button
+                          type="button"
+                          class="archive"
+                          [disabled]="
+                          actionLoadingId === user.id
+                        "
+                          (click)="archiveUser(user)"
+                        >
+
+                          @if (
+                            actionLoadingId === user.id
+                            ) {
+
+                            Archivage...
+
+                          } @else {
+
+                            📦 Archiver
+
+                          }
+
+                        </button>
+
+                      }
+
+                    }
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+
+          <!-- AUCUN RESULTAT -->
+
+            @if (users.length === 0) {
+
+              <tr>
+
+                <td
+                  colspan="9"
+                  class="empty"
+                >
+
+                  @if (showArchived) {
+
+                    <div class="empty-icon">
+                      📦
+                    </div>
+
+                    <strong>
+                      Aucun utilisateur archivé
+                    </strong>
+
+                    <p>
+                      Les utilisateurs que vous archivez
+                      apparaîtront ici.
+                    </p>
+
+                  } @else {
+
+                    <div class="empty-icon">
+                      👥
+                    </div>
+
+                    <strong>
+                      Aucun utilisateur trouvé
+                    </strong>
+
+                    <p>
+                      Essayez de modifier vos critères
+                      de recherche.
+                    </p>
+
+                  }
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PAGINATION ================= -->
+
+    @if (totalPages > 0) {
+
+      <app-pagination
+
+        [page]="page"
+
+        [size]="size"
+
+        [totalPages]="totalPages"
+
+        [totalElements]="totalElements"
+
+        (pageChange)="goToPage($event)"
+
+        (sizeChange)="changeSize($event)"
+
+      >
+
+      </app-pagination>
+
+    }
+
+  }
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- ====================== MODAL ============================ -->
+<!-- ========================================================= -->
+
+@if (showModal) {
+
+  <div
+    class="modal-backdrop"
+    (click)="closeModal()"
+  >
+
+    <div
+      class="modal"
+      (click)="$event.stopPropagation()"
+    >
+
+
+      <!-- MODAL HEADER -->
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2>
+
+            {{
+              editingUser
+                ? 'Modifier l’utilisateur'
+                : 'Ajouter un utilisateur'
+            }}
+
+          </h2>
+
+          <p>
+
+            {{
+              editingUser
+                ? 'Modifiez les informations du compte.'
+                : 'Créez un nouveau compte utilisateur.'
+            }}
+
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeModal()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- FORM -->
+
+      <form
+        [formGroup]="userForm"
+        (ngSubmit)="saveUser()"
+      >
+
+        <div class="form-grid">
+
+
+          <!-- NOM -->
+
+          <label>
+
+            <span>
+              Nom
+            </span>
+
+            <input
+              type="text"
+              formControlName="nom"
+            />
+
+            @if (
+              userForm.controls.nom.touched &&
+              userForm.controls.nom.invalid
+              ) {
+
+              <small>
+                Le nom est obligatoire.
+              </small>
+
+            }
+
+          </label>
+
+
+          <!-- PRENOM -->
+
+          <label>
+
+            <span>
+              Prénom
+            </span>
+
+            <input
+              type="text"
+              formControlName="prenom"
+            />
+
+            @if (
+              userForm.controls.prenom.touched &&
+              userForm.controls.prenom.invalid
+              ) {
+
+              <small>
+                Le prénom est obligatoire.
+              </small>
+
+            }
+
+          </label>
+
+
+          <!-- EMAIL -->
+
+          <label class="full">
+
+  <span>
+    Email
+  </span>
+
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="exemple@email.com"
+              [readonly]="editingUser !== null"
+            />
+
+            @if (
+              userForm.controls.email.touched &&
+              userForm.controls.email.invalid
+              ) {
+
+              <small>
+                Veuillez saisir une adresse email valide.
+              </small>
+
+            }
+
+            @if (editingUser) {
+
+              <small class="field-info">
+                L’adresse email ne peut pas être modifiée.
+              </small>
+
+            }
+
+          </label>
+
+
+          <!-- ROLE -->
+
+          <label class="full">
+
+            <span>
+              Rôle
+            </span>
+
+            <select
+              formControlName="role"
+            >
+
+              <option value="MANAGER_RH">
+                Manager RH
+              </option>
+
+              <option value="ADMIN_FEEDBACK">
+                Admin Feedback
+              </option>
+
+              <option value="ADMIN_CHALLENGE">
+                Admin Challenge
+              </option>
+
+            </select>
+
+          </label>
+
+        </div>
+
+
+        <!-- ERREUR -->
+
+        @if (modalError) {
+
+          <div class="modal-error">
+
+            {{ modalError }}
+
+          </div>
+
+        }
+
+
+        <!-- ACTIONS -->
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="cancel"
+            (click)="closeModal()"
+            [disabled]="saving"
+          >
+
+            Annuler
+
+          </button>
+
+
+          <button
+            type="submit"
+            class="save"
+            [disabled]="saving"
+          >
+
+            @if (saving) {
+
+              Enregistrement...
+
+            } @else {
+
+              Enregistrer
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+}

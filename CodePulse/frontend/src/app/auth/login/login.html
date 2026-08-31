@@ -1,0 +1,115 @@
+<div class="login-page">
+
+  <div class="background-shape shape1"></div>
+  <div class="background-shape shape2"></div>
+
+  <div class="login-card">
+
+    <!-- ================= LEFT PANEL — VISUEL / BRANDING ================= -->
+    <div class="left-panel">
+
+      <div class="deco-circle circle1"></div>
+      <div class="deco-circle circle2"></div>
+      <div class="deco-circle circle3"></div>
+
+      <!-- ==== EMPLACEMENT LOGO ENTREPRISE ====
+           Remplacez le src ci-dessous par le logo de votre entreprise
+           (ex: "assets/images/logo-entreprise.png"). Le cadre blanc
+           s'adapte automatiquement au format du logo. -->
+      <div class="company-logo">
+        <img src="logo-entreprise.jpeg" alt="Logo">
+      </div>
+
+      <div class="left-content">
+        <span class="eyebrow">CodePulse</span>
+        <h1>Bienvenue</h1>
+        <h2>Plateforme d'évaluation des Coding Challenges</h2>
+      </div>
+
+    </div>
+
+    <!-- ================= RIGHT PANEL — FORMULAIRE ================= -->
+    <div class="right-panel">
+
+      <div class="right-header">
+        <div class="logo-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h2>Connexion</h2>
+        <p>Accédez à votre espace CodePulse.</p>
+      </div>
+
+      <form (ngSubmit)="login()">
+
+        <div class="input-group">
+
+          <label>Email</label>
+
+          <div class="input-box">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <input
+              type="email"
+              [(ngModel)]="loginRequest.email"
+              name="email"
+              placeholder="nom@entreprise.com"
+              required>
+
+          </div>
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Mot de passe</label>
+
+          <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+              type="password"
+              [(ngModel)]="loginRequest.password"
+              name="password"
+              placeholder="Votre mot de passe"
+              required>
+
+          </div>
+
+        </div>
+
+        <button type="submit">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Se connecter
+        </button>
+
+      </form>
+
+      <div class="divider">
+
+        <span></span>
+
+        <small>OU</small>
+
+        <span></span>
+
+      </div>
+
+      <div class="bottom-text">
+
+        Vous n'avez pas encore de compte ?
+
+        <a routerLink="/register">
+
+          Créer un compte
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

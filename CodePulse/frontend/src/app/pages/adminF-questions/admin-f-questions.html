@@ -1,0 +1,708 @@
+<div class="questions-page">
+
+  <!-- ================= HEADER ================= -->
+  <header class="page-header">
+
+    <div class="header-content">
+      <div class="header-icon">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+
+      <div>
+        <h1>Gestion des questions</h1>
+        <p>
+          Gérez les questions utilisées dans vos formulaires de feedback.
+        </p>
+      </div>
+    </div>
+
+    <button
+      class="btn-primary"
+      (click)="openAdd()">
+
+      <i class="fa-solid fa-plus"></i>
+      <span>Nouvelle question</span>
+
+    </button>
+
+  </header>
+
+
+  <!-- ================= CONTENT CARD ================= -->
+  <section class="questions-card">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+      <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          placeholder="Rechercher une question..."
+          (input)="onSearch($any($event.target).value)"
+        />
+
+      </div>
+
+
+      <div class="filter-box">
+
+        <i class="fa-solid fa-filter"></i>
+
+        <select
+          (change)="changeArchive(
+            $any($event.target).value === 'all'
+              ? null
+              : $any($event.target).value === 'true'
+          )">
+
+          <option value="false">
+            Questions actives
+          </option>
+
+          <option value="true">
+            Questions archivées
+          </option>
+
+          <option value="all">
+            Toutes les questions
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-container">
+
+      <table class="questions-table">
+
+        <thead>
+        <tr>
+
+          <th class="id-column">
+            ID
+          </th>
+
+          <th>
+            Question
+          </th>
+
+          <th>
+            Type
+          </th>
+
+          <th>
+            Obligatoire
+          </th>
+
+          <th>
+            Statut
+          </th>
+
+          <th class="actions-column">
+            Actions
+          </th>
+
+        </tr>
+        </thead>
+
+
+        <tbody>
+
+          @for(question of questions; track question.id){
+
+            <tr>
+
+              <!-- ID -->
+              <td class="question-id">
+                #{{ question.id }}
+              </td>
+
+
+              <!-- QUESTION -->
+              <td class="question-text">
+
+                <div class="question-title">
+
+                  {{ question.libelle }}
+
+                </div>
+
+              </td>
+
+
+              <!-- TYPE -->
+              <td>
+
+                <span class="type-badge">
+                  {{ question.type }}
+                </span>
+
+              </td>
+
+
+              <!-- OBLIGATOIRE -->
+              <td>
+
+                @if(question.obligatoire){
+
+                  <span class="required-badge yes">
+                    <i class="fa-solid fa-check"></i>
+                    Oui
+                  </span>
+
+                } @else {
+
+                  <span class="required-badge no">
+                    <i class="fa-solid fa-minus"></i>
+                    Non
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- STATUT -->
+              <td>
+
+                @if(question.archived){
+
+                  <span class="status-badge archived">
+                    <span class="status-dot"></span>
+                    Archivée
+                  </span>
+
+                } @else {
+
+                  <span class="status-badge active">
+                    <span class="status-dot"></span>
+                    Active
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- ACTIONS -->
+              <td>
+
+                <div class="actions">
+
+                  <!-- Voir réponses -->
+                  <button
+                    class="action-btn view"
+                    title="Consulter les réponses"
+                    (click)="voirReponses(question)">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                  </button>
+
+
+                  <!-- Modifier -->
+                  <button
+                    class="action-btn edit"
+                    title="Modifier"
+                    (click)="openEdit(question)">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                  </button>
+
+
+                  <!-- Archiver -->
+                  @if(!question.archived){
+
+                    <button
+                      class="action-btn archive"
+                      title="Archiver"
+                      (click)="archive(question)">
+
+                      <i class="fa-solid fa-box-archive"></i>
+
+                    </button>
+
+                  } @else {
+
+                    <!-- Restaurer -->
+                    <button
+                      class="action-btn restore"
+                      title="Restaurer"
+                      (click)="restore(question)">
+
+                      <i class="fa-solid fa-rotate-left"></i>
+
+                    </button>
+
+                  }
+
+
+                  <!-- Supprimer -->
+                  @if(question.deletable){
+
+                    <button
+                      class="action-btn delete"
+                      title="Supprimer"
+                      (click)="deleteD(question)">
+
+                      <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                  }
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+        <!-- EMPTY STATE -->
+          @if(questions.length === 0){
+
+            <tr>
+
+              <td
+                colspan="6"
+                class="empty-state">
+
+                <div class="empty-icon">
+                  <i class="fa-solid fa-circle-question"></i>
+                </div>
+
+                <h3>Aucune question trouvée</h3>
+
+                <p>
+                  Aucune question ne correspond à votre recherche.
+                </p>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- ================= PAGINATION ================= -->
+    <div class="pagination-container">
+
+      <div class="page-size">
+
+        <span>Afficher</span>
+
+        <select
+          [(ngModel)]="size"
+          (change)="changePageSize()">
+
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+          <option [value]="50">50</option>
+
+        </select>
+
+        <span>éléments</span>
+
+      </div>
+
+
+      <div class="page-info">
+
+        <strong>{{ startItem }}</strong>
+        -
+        <strong>{{ endItem }}</strong>
+
+        sur
+
+        <strong>{{ totalElements }}</strong>
+
+      </div>
+
+
+      <div class="page-number">
+
+        Page
+        <strong>{{ page + 1 }}</strong>
+        /
+        <strong>{{ totalPages }}</strong>
+
+      </div>
+
+
+      <div class="page-buttons">
+
+        <button
+          (click)="previousPage()"
+          [disabled]="page === 0"
+          title="Page précédente">
+
+          <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="page + 1 >= totalPages"
+          title="Page suivante">
+
+          <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MODAL QUESTION -->
+<!-- ================================================= -->
+
+@if(showModal){
+
+  <div class="modal-overlay">
+
+    <div class="modal-content question-modal">
+
+      <!-- Header -->
+      <div class="modal-header">
+
+        <div>
+
+          <span class="modal-label">
+            Gestion des questions
+          </span>
+
+          <h2>
+
+            @if(editing){
+              Modifier une question
+            } @else {
+              Nouvelle question
+            }
+
+          </h2>
+
+        </div>
+
+        <button
+          class="modal-close"
+          (click)="closeModal()">
+
+          <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- Form -->
+      <div class="form-group">
+
+        <label>
+          Question
+          <span>*</span>
+        </label>
+
+        <textarea
+          [(ngModel)]="question.libelle"
+          placeholder="Saisissez votre question..."
+          rows="4">
+        </textarea>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label>
+          Type de question
+          <span>*</span>
+        </label>
+
+        <select
+          [(ngModel)]="question.type"
+          [disabled]="editing">
+
+          <option value="NOTE">
+            Note
+          </option>
+
+          <option value="CHOIX">
+            Choix
+          </option>
+
+          <option value="TEXTE">
+            Texte
+          </option>
+
+        </select>
+
+        @if(editing){
+
+          <small class="field-info">
+            Le type d'une question existante ne peut pas être modifié.
+          </small>
+
+        }
+
+      </div>
+
+
+      <!-- Required -->
+      <div class="required-option">
+
+        <label class="checkbox-container">
+
+          <input
+            type="checkbox"
+            [(ngModel)]="question.obligatoire">
+
+          <span class="checkmark"></span>
+
+          <span>
+            <strong>Question obligatoire</strong>
+            <small>
+              Le candidat devra répondre à cette question.
+            </small>
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <!-- Actions -->
+      <div class="modal-actions">
+
+        <button
+          class="btn-secondary"
+          (click)="closeModal()">
+
+          Annuler
+
+        </button>
+
+        <button
+          class="btn-save"
+          (click)="save()">
+
+          <i class="fa-solid fa-check"></i>
+
+          Enregistrer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+<!-- ================================================= -->
+<!-- MODAL REPONSES -->
+<!-- ================================================= -->
+
+@if(showReponsesModal){
+
+  <div class="modal-overlay">
+
+    <div class="modal-content responses-modal">
+
+      <!-- Header -->
+      <div class="modal-header">
+
+        <div>
+
+          <span class="modal-label">
+            Consultation
+          </span>
+
+          <h2>
+            Réponses à la question
+          </h2>
+
+          @if(selectedQuestion){
+
+            <p class="current-question">
+
+              <i class="fa-solid fa-quote-left"></i>
+
+              {{ selectedQuestion.libelle }}
+
+            </p>
+
+          }
+
+        </div>
+
+        <button
+          class="modal-close"
+          (click)="closeReponsesModal()">
+
+          <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- Loading -->
+      @if(loadingReponses){
+
+        <div class="modal-state">
+
+          <div class="spinner"></div>
+
+          <p>
+            Chargement des réponses...
+          </p>
+
+        </div>
+
+      } @else if(reponsesQuestion.length === 0){
+
+          <div class="modal-state">
+
+            <div class="state-icon">
+              <i class="fa-regular fa-comment-dots"></i>
+            </div>
+
+            <h3>
+              Aucune réponse
+            </h3>
+
+            <p>
+              Cette question n'a encore reçu aucune réponse.
+            </p>
+
+          </div>
+
+        }
+
+
+      @else{
+
+        <div class="responses-table-container">
+
+          <table class="responses-table">
+
+            <thead>
+
+            <tr>
+
+              <th>Candidat</th>
+              <th>Email</th>
+              <th>Feedback</th>
+              <th>Question initiale</th>
+              <th>Question actuelle</th>
+              <th>Réponse</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for(
+                reponse of reponsesQuestion;
+                track reponse.reponseId
+                ){
+
+                <tr>
+
+                  <td>
+                    <strong>
+                      {{ reponse.candidat }}
+                    </strong>
+                  </td>
+
+                  <td>
+                    {{ reponse.email }}
+                  </td>
+
+                  <td>
+                    <span class="feedback-badge">
+                      {{ reponse.feedback }}
+                    </span>
+                  </td>
+
+                  <td>
+
+                    <div class="question-old">
+                      {{ reponse.questionAvant }}
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <div class="question-current">
+                      {{ reponse.questionActuelle }}
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <strong class="answer">
+                      {{ reponse.valeur }}
+                    </strong>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+
+      <!-- Footer -->
+      <div class="modal-actions">
+
+        <button
+          class="btn-secondary"
+          (click)="closeReponsesModal()">
+
+          Fermer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

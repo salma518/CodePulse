@@ -1,0 +1,23 @@
+.dashboard{
+  display:flex;
+  height:100vh;
+  background:#f5f7fb;
+}
+
+.main-content{
+  flex:1;
+  margin-left:260px;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.main-content.expanded{
+  margin-left:90px;
+}
+
+.page-content{
+  padding:30px;
+  overflow:auto;
+  height:100%;
+}

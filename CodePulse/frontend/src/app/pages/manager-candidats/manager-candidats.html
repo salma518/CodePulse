@@ -1,0 +1,377 @@
+@if (loading) {
+
+  <div class="loading">
+
+    <i class="fa-solid fa-spinner fa-spin"></i>
+
+    <span>Chargement des candidats...</span>
+
+  </div>
+
+} @else {
+
+  <div class="candidats-page">
+
+    <div class="page-header">
+
+      <div>
+
+        <h1>
+
+          <i class="fa-solid fa-users"></i>
+
+          Gestion des Candidats
+
+        </h1>
+
+        <p>
+
+          Consultez les candidats, leurs statistiques et leur activité.
+
+        </p>
+
+      </div>
+
+
+      <div class="header-actions">
+
+        <button
+          class="refresh-btn"
+          (click)="refresh()">
+
+          <i class="fa-solid fa-rotate-right"></i>
+
+          Actualiser
+
+        </button>
+
+
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+         KPI
+    ====================================================== -->
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+
+        <div class="icon blue">
+
+          <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Total candidats</span>
+
+          <h2>{{ totalCandidats }}</h2>
+
+        </div>
+
+      </div>
+
+
+      <div class="kpi-card">
+
+        <div class="icon orange">
+
+          <i class="fa-solid fa-chart-line"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Challenges réalisés</span>
+
+          <h2>
+
+            {{ candidats.reduce((s,c)=>s+(c.totalChallenges ?? 0),0) }}
+
+          </h2>
+
+        </div>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <div class="icon purple">
+
+          <i class="fa-solid fa-comments"></i>
+
+        </div>
+
+        <div class="info">
+
+          <span>Feedbacks reçus</span>
+
+          <h2>
+
+            {{ candidats.reduce((s,c)=>s+(c.totalFeedbacks ?? 0),0) }}
+
+          </h2>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="filter-card">
+
+      <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+
+          type="text"
+
+          placeholder="Rechercher un candidat..."
+
+          [(ngModel)]="searchText"
+
+          (input)="onSearch()">
+
+      </div>
+
+      <button
+
+        class="reset-btn"
+
+        (click)="resetFilters()">
+
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+
+        Réinitialiser
+
+      </button>
+
+    </div>
+
+    <!-- =====================================================
+         TABLEAU
+    ====================================================== -->
+
+    <div class="table-card">
+
+      <div class="table-header">
+
+        <div>
+
+          <h2>Liste des candidats</h2>
+
+          <span>
+
+                    {{ totalElements}} candidat(s)
+
+                </span>
+
+        </div>
+
+      </div>
+
+      <table>
+
+        <thead>
+
+        <tr>
+
+          <th>Candidat</th>
+
+          <th>Email</th>
+
+          <th>Challenges</th>
+
+          <th>Feedbacks</th>
+
+          <th>Moyenne</th>
+
+          <th>Dernier challenge</th>
+
+          <th>Performance</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for(candidat of candidats; track candidat.id){
+
+            <tr>
+
+              <!-- ============================ -->
+
+              <td>
+
+                <div class="candidate">
+
+                  <div class="avatar">
+
+                    {{ candidat.prenom.charAt(0) }}{{ candidat.nom.charAt(0) }}
+
+                  </div>
+
+                  <div>
+
+                    <strong>
+
+                      {{ candidat.prenom }}
+
+                      {{ candidat.nom }}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <!-- ============================ -->
+
+              <td>
+
+                {{ candidat.email }}
+
+              </td>
+              <!-- ============================ -->
+
+              <td>
+
+                {{ candidat.totalChallenges }}
+
+              </td>
+
+              <!-- ============================ -->
+
+              <td>
+
+                {{ candidat.totalFeedbacks }}
+
+              </td>
+
+
+              <td>
+
+                <div class="rating">
+
+                  <i class="fa-solid fa-star"></i>
+
+                  {{ candidat.moyenneFeedbacks | number:'1.1-1' }}
+
+                </div>
+
+              </td>
+
+              <!-- ============================ -->
+
+              <td>
+
+                {{ candidat.dernierChallenge }}
+
+              </td>
+
+              <!-- ============================ -->
+
+              <td>
+
+                <div class="performance">
+
+                  <div class="progress">
+
+                    <div
+
+                      class="progress-value"
+
+                      [style.width.%]="candidat.performance">
+
+                    </div>
+
+                  </div>
+
+                  <span>
+
+                    {{candidat.performance | number:'1.0-0'}} %
+                  </span>
+
+                </div>
+
+              </td>
+
+              <!-- ============================ -->
+
+              <td>
+
+                <div class="actions">
+
+                  <button
+
+                    class="view"
+
+                    [routerLink]="['/manager/candidats', candidat.id, 'feedbacks']">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+          @if(candidats.length === 0){
+
+            <tr>
+
+              <td colspan="9">
+
+                <div class="empty">
+
+                  <i class="fa-solid fa-users-slash"></i>
+
+                  <h3>Aucun candidat trouvé</h3>
+
+                  <p>
+
+                    Essayez de modifier les critères de recherche.
+
+                  </p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+      <app-pagination
+        [page]="page"
+        [size]="size"
+        [totalPages]="totalPages"
+        [totalElements]="totalElements"
+        (pageChange)="changePage($event)"
+        (sizeChange)="changeSize($event)">
+
+      </app-pagination>
+
+    </div>
+
+  </div>
+
+}

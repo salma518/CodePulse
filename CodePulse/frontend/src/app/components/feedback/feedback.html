@@ -1,0 +1,369 @@
+<div class="feedback-page">
+
+  @if (loading) {
+
+    <div class="state-card">
+
+      <div class="spinner"></div>
+
+      <h2>Chargement du formulaire...</h2>
+
+      <p>Veuillez patienter quelques instants.</p>
+
+    </div>
+
+  }
+
+  @else if (accessDenied) {
+
+    <div class="state-card error">
+
+      <i class="fa-solid fa-circle-xmark"></i>
+
+      <h2>Accès refusé</h2>
+
+      <p>
+        Vous n'êtes pas autorisé à répondre à ce feedback.
+      </p>
+
+    </div>
+
+  }
+
+  @else if (alreadySubmitted) {
+
+    <div class="state-card success">
+
+      <i class="fa-solid fa-circle-check"></i>
+
+      <h2>Feedback déjà envoyé</h2>
+
+      <p>
+
+        Merci !
+
+        Nous avons déjà reçu votre évaluation.
+
+      </p>
+
+    </div>
+
+  }
+
+  @else {
+
+    <div class="feedback-card">
+
+      <!-- ================= HEADER ================= -->
+
+      <div class="header">
+
+        <div class="header-left">
+
+          <div class="logo">
+
+            <i class="fa-solid fa-code"></i>
+
+          </div>
+
+          <div>
+
+            <h1>Feedback Coding Challenge</h1>
+
+            <p>
+
+              Merci de consacrer quelques minutes à cette évaluation.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= PROGRESSION ================= -->
+
+      <div class="progress-section">
+
+        <div class="progress-text">
+
+          <span>Complétion du formulaire</span>
+
+          <strong>{{ progress }}%</strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+          <div
+            class="progress-value"
+            [style.width.%]="progress">
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= FORM ================= -->
+
+      <form>
+
+        <!-- NOTE GLOBALE -->
+
+        <div class="section">
+
+          <div class="section-title">
+
+            <i class="fa-solid fa-star"></i>
+
+            <h2>Note globale</h2>
+
+          </div>
+
+          <p class="section-description">
+
+            Comment évaluez-vous globalement ce challenge ?
+
+          </p>
+
+          <div class="stars">
+
+            @for(note of [1,2,3,4,5]; track note){
+
+              <i
+
+                class="fa-solid fa-star"
+
+                [class.active]="note <= feedback.noteGlobale"
+
+                (click)="setGlobalNote(note)">
+
+              </i>
+
+            }
+
+          </div>
+
+          <div class="rating-label">
+
+            {{feedback.noteGlobale}} / 5
+
+          </div>
+
+        </div>
+
+        <!-- COMMENTAIRE -->
+
+        <div class="section">
+
+          <div class="section-title">
+
+            <i class="fa-solid fa-comment"></i>
+
+            <h2>Commentaire général</h2>
+
+          </div>
+
+          <textarea
+
+            rows="6"
+
+            placeholder="Partagez votre expérience, vos suggestions ou vos remarques..."
+
+            [(ngModel)]="feedback.commentaire"
+
+            name="commentaire">
+
+          </textarea>
+
+        </div>
+
+        <!-- QUESTIONS -->
+
+        <div class="section">
+
+          <div class="section-title">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h2>Questions</h2>
+
+          </div>
+
+          @for(question of questions; track question.id){
+
+            <div class="question-card">
+
+              <div class="question-top">
+
+                <div>
+
+                  <span class="question-number">
+
+                    Question {{$index + 1}}
+
+                  </span>
+
+                  <h3>
+
+                    {{question.libelle}}
+
+                  </h3>
+
+                </div>
+
+                @if(question.obligatoire){
+
+                  <span class="required">
+
+                    Obligatoire
+
+                  </span>
+
+                }
+
+              </div>
+
+              @switch(question.type){
+
+                <!-- NOTE -->
+
+                @case("NOTE"){
+
+                  <div class="stars">
+
+                    @for(note of [1,2,3,4,5]; track note){
+
+                      <i
+
+                        class="fa-solid fa-star"
+
+                        [class.active]="note <= +getResponse(question.id).valeur"
+
+                        (click)="setQuestionNote(question.id,note)">
+
+                      </i>
+
+                    }
+
+                  </div>
+
+                }
+
+                <!-- OUI / NON -->
+
+                @case("CHOIX"){
+
+                  <div class="choice-grid">
+
+                    <label class="choice-card">
+
+                      <input
+
+                        type="radio"
+
+                        [name]="'question'+question.id"
+
+                        value="Oui"
+
+                        [(ngModel)]="getResponse(question.id).valeur">
+
+                      <i class="fa-solid fa-circle-check"></i>
+
+                      <span>Oui</span>
+
+                    </label>
+
+                    <label class="choice-card">
+
+                      <input
+
+                        type="radio"
+
+                        [name]="'question'+question.id"
+
+                        value="Non"
+
+                        [(ngModel)]="getResponse(question.id).valeur">
+
+                      <i class="fa-solid fa-circle-xmark"></i>
+
+                      <span>Non</span>
+
+                    </label>
+
+                  </div>
+
+                }
+
+                <!-- TEXTE -->
+
+                @case("TEXTE"){
+
+                  <textarea
+
+                    rows="4"
+
+                    placeholder="Écrivez votre réponse..."
+
+                    [name]="'question'+question.id"
+
+                    [(ngModel)]="getResponse(question.id).valeur">
+
+                  </textarea>
+
+                }
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- BOUTONS -->
+
+        <div class="footer-buttons">
+
+          <button
+
+            class="draft-btn"
+
+            type="button"
+
+            (click)="saveDraft()">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Enregistrer le brouillon
+
+          </button>
+
+          <button
+
+            class="submit-btn"
+
+            type="button"
+
+            [disabled]="!isFormValid()"
+
+            (click)="submit()">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Envoyer le feedback
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+</div>

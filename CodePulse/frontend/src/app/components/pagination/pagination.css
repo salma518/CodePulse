@@ -1,0 +1,83 @@
+.pagination-container{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:20px;
+
+  margin-top:25px;
+
+  flex-wrap:wrap;
+
+}
+
+.left{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+.left select{
+
+  padding:6px 10px;
+
+  border-radius:8px;
+
+  border:1px solid #ddd;
+
+}
+
+.center{
+
+  color:#666;
+
+  font-size:14px;
+
+}
+
+.right{
+
+  display:flex;
+
+  gap:6px;
+
+}
+
+.right button{
+
+  min-width:36px;
+
+  height:36px;
+
+  border:none;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  background:#f3f4f6;
+
+}
+
+.right button.active{
+
+  background:#2563eb;
+
+  color:white;
+
+}
+
+.right button:disabled{
+
+  opacity:.4;
+
+  cursor:not-allowed;
+
+}

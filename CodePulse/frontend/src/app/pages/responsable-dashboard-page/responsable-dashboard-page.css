@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.responsable-content {
+  margin-left: 260px;
+
+  padding-top: 72px;
+
+  min-height: 100vh;
+
+  background: #f5f7fb;
+
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+
+  .responsable-content {
+    margin-left: 70px;
+  }
+}

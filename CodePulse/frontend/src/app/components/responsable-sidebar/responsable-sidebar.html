@@ -1,0 +1,54 @@
+<aside class="responsable-sidebar">
+
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <i class="fa-solid fa-code"></i>
+    </div>
+
+    <div>
+      <strong>CodePulse</strong>
+      <span>Responsable</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+
+    <a
+      routerLink="/responsable/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="icon">
+         <i class="fa-solid fa-home"></i>
+      </span>
+      <span>Dashboard</span>
+    </a>
+
+    <a
+      routerLink="/responsable/users"
+      routerLinkActive="active"
+    >
+      <span class="icon">
+         <i class="fa-solid fa-users"></i>
+      </span>
+      <span>Utilisateurs</span>
+    </a>
+
+    <a
+      routerLink="/responsable/question-history"
+      routerLinkActive="active"
+    >
+      <span class="icon">
+         <i class="fa-solid fa-history"></i>
+      </span>
+      <span>Historique questions</span>
+    </a>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <span>CodePulse</span>
+    <small>Administration</small>
+  </div>
+
+</aside>

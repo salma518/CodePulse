@@ -1,0 +1,79 @@
+@if(totalPages > 0){
+
+  <div class="pagination-container">
+
+    <div class="left">
+
+      <label>Afficher</label>
+
+      <select
+        [value]="size"
+        (change)="changeSize($event)">
+
+        <option value="5">5</option>
+
+        <option value="10">10</option>
+
+        <option value="20">20</option>
+
+        <option value="50">50</option>
+
+      </select>
+
+      <span>éléments</span>
+
+    </div>
+
+    <div class="center">
+
+      {{startItem}} - {{endItem}}
+
+      sur
+
+      {{totalElements}}
+
+      éléments
+
+    </div>
+
+    <div class="right">
+
+      <button
+
+        (click)="previous()"
+
+        [disabled]="page===0">
+
+        <i class="fa-solid fa-chevron-left"></i>
+
+      </button>
+
+      @for(p of pages(); track p){
+
+        <button
+
+          (click)="goTo(p)"
+
+          [class.active]="page===p">
+
+          {{p+1}}
+
+        </button>
+
+      }
+
+      <button
+
+        (click)="next()"
+
+        [disabled]="page===totalPages-1">
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+}

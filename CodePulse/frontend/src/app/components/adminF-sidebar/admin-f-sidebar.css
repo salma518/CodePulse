@@ -1,0 +1,308 @@
+.sidebar{
+
+  width:260px;
+
+  height:100vh;
+
+  position:fixed;
+
+  left:0;
+
+  top:0;
+
+  background:#ffffff;
+
+  border-right:1px solid #e5e7eb;
+
+  display:flex;
+
+  flex-direction:column;
+
+  transition:.3s;
+
+  z-index:1000;
+
+}
+
+.sidebar.collapsed{
+
+  width:90px;
+
+}
+
+.logo{
+
+  height:80px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+
+  padding:20px;
+
+  border-bottom:1px solid #ececec;
+
+}
+
+.logo-icon{
+
+  width:48px;
+
+  height:48px;
+
+  border-radius:12px;
+
+  background:#2563eb;
+
+  color:white;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:22px;
+
+}
+
+.logo-text h2{
+
+  margin:0;
+
+  font-size:20px;
+
+  color:#111827;
+
+}
+
+.logo-text span{
+
+  color:#6b7280;
+
+  font-size:13px;
+
+}
+
+nav{
+
+  flex:1;
+
+  padding:25px 15px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:8px;
+
+}
+
+nav a{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+
+  padding:14px 16px;
+
+  border-radius:12px;
+
+  color:#374151;
+
+  text-decoration:none;
+
+  transition:.25s;
+
+  font-weight:500;
+
+}
+
+nav a i{
+
+  width:22px;
+
+  text-align:center;
+
+  font-size:18px;
+
+}
+
+nav a:hover{
+
+  background:#eef4ff;
+
+  color:#2563eb;
+
+}
+
+nav a.active{
+
+  background:#2563eb;
+
+  color:white;
+
+}
+
+.footer{
+
+  padding:20px;
+
+  border-top:1px solid #ececec;
+
+}
+
+.footer a{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+
+  text-decoration:none;
+
+  color:#ef4444;
+
+  padding:14px;
+
+  border-radius:12px;
+
+  transition:.3s;
+
+}
+
+.footer a:hover{
+
+  background:#fee2e2;
+
+}
+
+.sidebar.collapsed span{
+
+  display:none;
+
+}
+
+.sidebar.collapsed .logo-text{
+
+  display:none;
+
+}
+
+/* ================================= */
+/* RAPPELS */
+/* ================================= */
+
+.reminder-section {
+  margin-top: 40px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+.reminder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+
+.reminder-header h2 {
+  margin: 0 0 6px;
+}
+
+
+.reminder-header p {
+  margin: 0;
+  color: #777;
+}
+
+
+.refresh-btn,
+.send-reminder-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+
+.refresh-btn {
+  background: #f1f3f5;
+}
+
+
+.send-reminder-btn {
+  background: #2563eb;
+  color: white;
+}
+
+
+.send-reminder-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.reminder-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+
+.reminder-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.reminder-table th,
+.reminder-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+
+.reminder-message {
+  margin: 15px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #eef6ff;
+  color: #1d4ed8;
+}
+
+
+.loading {
+  padding: 25px;
+  text-align: center;
+  color: #777;
+}
+
+
+.empty-reminders {
+  padding: 40px;
+  text-align: center;
+  color: #777;
+}
+
+
+.empty-reminders i {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+
+.empty-reminders h3 {
+  margin-bottom: 8px;
+}

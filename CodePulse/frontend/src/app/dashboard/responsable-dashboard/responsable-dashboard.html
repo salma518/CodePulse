@@ -1,0 +1,115 @@
+<div class="dashboard-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Dashboard</h1>
+
+      <p>
+        Vue générale de la plateforme CodePulse
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      [disabled]="loading"
+      (click)="loadDashboard()"
+    >
+      ↻ Actualiser
+    </button>
+
+  </div>
+
+  @if (loading) {
+
+    <div class="state-card">
+      <div class="loader"></div>
+
+      <span>
+        Chargement du dashboard...
+      </span>
+    </div>
+
+  }
+
+  @if (error && !loading) {
+
+    <div class="error-card">
+
+      <strong>Erreur</strong>
+
+      <span>
+        {{ error }}
+      </span>
+
+      <button
+        type="button"
+        (click)="loadDashboard()"
+      >
+        Réessayer
+      </button>
+
+    </div>
+
+  }
+
+  @if (dashboard && !loading && !error) {
+
+    <div class="stats-grid">
+
+      <article class="stat-card blue">
+        <span class="stat-label">Utilisateurs</span>
+        <strong>{{ dashboard.totalUtilisateurs }}</strong>
+      </article>
+
+      <article class="stat-card green">
+        <span class="stat-label">Candidats</span>
+        <strong>{{ dashboard.totalCandidats }}</strong>
+      </article>
+
+      <article class="stat-card purple">
+        <span class="stat-label">Managers RH</span>
+        <strong>{{ dashboard.totalManagers }}</strong>
+      </article>
+
+      <article class="stat-card orange">
+        <span class="stat-label">Admin Feedback</span>
+        <strong>{{ dashboard.totalAdminFeedback }}</strong>
+      </article>
+
+      <article class="stat-card red">
+        <span class="stat-label">Admin Challenge</span>
+        <strong>{{ dashboard.totalAdminChallenge }}</strong>
+      </article>
+
+      <article class="stat-card teal">
+        <span class="stat-label">Feedbacks</span>
+        <strong>{{ dashboard.totalFeedbacks }}</strong>
+      </article>
+
+      <article class="stat-card blue">
+        <span class="stat-label">Challenges</span>
+        <strong>{{ dashboard.totalChallenges }}</strong>
+      </article>
+
+      <article class="stat-card purple">
+        <span class="stat-label">Questions actives</span>
+        <strong>{{ dashboard.totalQuestions }}</strong>
+      </article>
+
+      <article class="stat-card orange">
+        <span class="stat-label">Questions archivées</span>
+        <strong>{{ dashboard.totalQuestionsArchivees }}</strong>
+      </article>
+
+      <article class="stat-card green">
+        <span class="stat-label">Historique questions</span>
+        <strong>{{ dashboard.totalHistoriqueQuestions }}</strong>
+      </article>
+
+    </div>
+
+  }
+
+</div>

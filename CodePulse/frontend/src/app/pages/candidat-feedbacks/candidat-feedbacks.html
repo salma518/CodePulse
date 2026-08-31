@@ -1,0 +1,259 @@
+<div class="feedback-page">
+
+  <!-- Titre -->
+
+  <div class="page-header">
+
+    <h1>Mes Feedbacks</h1>
+
+    <p>
+      Consultez vos questionnaires et complétez ceux qui sont en attente.
+    </p>
+
+  </div>
+
+  <div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      type="text"
+      placeholder="Rechercher un feedback..."
+      [(ngModel)]="search"
+      (input)="loadFeedbacks()">
+
+  </div>
+
+  <!-- Loading -->
+
+  @if(loading){
+
+    <div class="loading">
+
+      <i class="fa-solid fa-spinner fa-spin"></i>
+
+      Chargement...
+
+    </div>
+
+  } @else {
+
+    <!-- Statistiques -->
+
+    <div
+      class="stat-card"
+      [class.active]="selectedFilter==='ALL'"
+      (click)="filter('ALL')">
+
+      <i class="fa-solid fa-layer-group"></i>
+
+      <div>
+
+        <h2>{{totalElements}}</h2>
+
+        <span>Tous</span>
+
+      </div>
+
+    </div>
+    <div class="stats">
+
+      <div
+        class="stat-card submitted"
+        [class.active]="selectedFilter==='SOUMIS'"
+        (click)="filter('SOUMIS')">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+          <h2>{{submitted}}</h2>
+
+          <span>Soumis</span>
+
+        </div>
+
+      </div>
+
+      <div
+        class="stat-card draft"
+        [class.active]="selectedFilter==='EN_COURS'"
+        (click)="filter('EN_COURS')">
+
+        <i class="fa-solid fa-pen"></i>
+
+        <div>
+
+          <h2>{{draft}}</h2>
+
+          <span>En cours</span>
+
+        </div>
+
+      </div>
+
+      <div
+        class="stat-card pending"
+        [class.active]="selectedFilter==='NON_SOUMIS'"
+        (click)="filter('NON_SOUMIS')">
+
+        <i class="fa-regular fa-clock"></i>
+
+        <div>
+
+          <h2>{{pending}}</h2>
+
+          <span>Non soumis</span>
+
+        </div>
+
+      </div>
+
+    </div>
+    <!-- Liste -->
+
+    <div class="feedback-list">
+
+      @if(totalElements === 0){
+
+        <div class="empty">
+
+          <i class="fa-regular fa-folder-open"></i>
+
+          <h3>Aucun feedback</h3>
+
+          <p>
+            Vous n'avez encore reçu aucun questionnaire.
+          </p>
+
+        </div>
+
+      } @else {
+
+        @for(feedback of feedbacks; track feedback.id){
+
+          <div class="feedback-card">
+
+            <!-- Informations -->
+
+            <div class="feedback-info">
+
+              <h2>
+
+                {{feedback.challenge}}
+
+              </h2>
+
+              <p>
+
+                {{feedback.createdAt | date:'dd/MM/yyyy'}}
+
+              </p>
+
+            </div>
+
+            <!-- Statut -->
+
+            <div class="feedback-status">
+
+              @if(feedback.statut==='SOUMIS'){
+
+                <span class="badge success">
+
+                  Soumis
+
+                </span>
+
+              }
+
+              @if(feedback.statut==='EN_COURS'){
+
+                <span class="badge warning">
+
+                  En cours
+
+                </span>
+
+              }
+
+              @if(feedback.statut==='NON_SOUMIS'){
+
+                <span class="badge secondary">
+
+                  Non soumis
+
+                </span>
+
+              }
+
+            </div>
+
+            <!-- Action -->
+
+            <div class="feedback-action">
+
+              @if(feedback.statut==='SOUMIS'){
+
+                <a
+                  class="btn view"
+                  [routerLink]="['/candidat/feedback', feedback.id]">
+
+                  <i class="fa-solid fa-eye"></i>
+
+                  Voir
+
+                </a>
+
+              }
+
+              @if(feedback.statut==='EN_COURS'){
+
+                <a
+                  class="btn continue"
+                  [routerLink]="['/feedback', feedback.challengeId]">
+
+                  <i class="fa-solid fa-pen"></i>
+
+                  Continuer
+
+                </a>
+
+              }
+
+              @if(feedback.statut==='NON_SOUMIS'){
+
+                <a
+                  class="btn start"
+                  [routerLink]="['/feedback', feedback.challengeId]">
+
+                  <i class="fa-solid fa-play"></i>
+
+                  Commencer
+
+                </a>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+      }
+
+
+    </div>
+    <app-pagination
+      [page]="page"
+      [size]="size"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      (pageChange)="changePage($event)"
+      (sizeChange)="changeSize($event)">
+
+    </app-pagination>
+
+  }
+
+</div>

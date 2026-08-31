@@ -1,0 +1,23 @@
+.layout{
+
+  display:flex;
+
+  min-height:100vh;
+
+  background:#f6f8fc;
+
+}
+
+.main-container{
+
+  flex:1;
+
+  margin-left:260px;
+
+}
+
+.page-content{
+
+  padding:30px;
+
+}

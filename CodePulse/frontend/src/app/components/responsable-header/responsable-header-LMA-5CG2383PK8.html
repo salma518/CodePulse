@@ -1,0 +1,41 @@
+<header class="responsable-header">
+
+  <div class="header-left">
+    <div class="brand-mark">
+      <i class="fa-solid fa-code"></i>
+    </div>
+
+    <div class="header-title">
+      <span class="title">CodePulse</span>
+      <span class="subtitle">Espace Responsable</span>
+    </div>
+  </div>
+
+  <div class="header-user">
+
+    <div class="avatar">
+      {{ user?.prenom?.charAt(0)?.toUpperCase() || 'R' }}
+    </div>
+
+    <div class="user-info">
+      <strong>
+        {{ user?.prenom }} {{ user?.nom }}
+      </strong>
+
+      <span>
+        Responsable
+      </span>
+    </div>
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+    >
+      <span>↪</span>
+      Déconnexion
+    </button>
+
+  </div>
+
+</header>

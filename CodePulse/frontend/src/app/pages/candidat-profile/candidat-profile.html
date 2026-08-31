@@ -1,0 +1,94 @@
+<div class="profile-page">
+
+  <div class="page-header">
+
+    <h1>Mon Profil</h1>
+
+    <p>
+      Consultez vos informations personnelles.
+    </p>
+
+  </div>
+
+  @if(utilisateur){
+
+    <div class="profile-card">
+
+      <div class="avatar">
+
+        {{utilisateur.prenom.charAt(0)}}{{utilisateur.nom.charAt(0)}}
+
+      </div>
+
+      <div class="profile-info">
+
+        <div class="info-row">
+
+                    <span class="label">
+
+                        Prénom
+
+                    </span>
+
+          <span class="value">
+
+                        {{utilisateur.prenom}}
+
+                    </span>
+
+        </div>
+
+        <div class="info-row">
+
+                    <span class="label">
+
+                        Nom
+
+                    </span>
+
+          <span class="value">
+
+                        {{utilisateur.nom}}
+
+                    </span>
+
+        </div>
+
+        <div class="info-row">
+
+                    <span class="label">
+
+                        Email
+
+                    </span>
+
+          <span class="value">
+
+                        {{utilisateur.email}}
+
+                    </span>
+
+        </div>
+
+        <div class="info-row">
+
+                    <span class="label">
+
+                        Rôle
+
+                    </span>
+
+          <span class="role">
+
+                        {{utilisateur.role}}
+
+                    </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,53 @@
+<header class="header">
+
+  <div class="left">
+
+    <h2>
+      Bonjour,
+      <span>{{ prenom }} {{ nom }}</span>
+    </h2>
+
+    <p>
+      {{ today | date:'EEEE dd MMMM yyyy' }}
+    </p>
+
+  </div>
+
+  <div class="right">
+
+    <div class="notification-wrapper" (click)="stopPropagation($event)">
+
+      <button
+        type="button"
+        class="notification"
+        (click)="toggleNotifications()">
+
+        <i class="fa-solid fa-bell"></i>
+
+        @if(notificationCount > 0){
+
+          <span class="badge">
+            {{ notificationCount }}
+          </span>
+
+        }
+
+      </button>
+
+      @if(showNotifications){
+
+        <app-notification-dropdown></app-notification-dropdown>
+
+      }
+
+    </div>
+
+    <div class="avatar"
+         routerLink="/candidat/profile"
+         routerLinkActive="active">
+      {{ prenom.charAt(0) }}{{ nom.charAt(0) }}
+    </div>
+
+  </div>
+
+</header>

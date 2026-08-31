@@ -1,0 +1,107 @@
+.stat-card{
+
+  background:white;
+
+  border-radius:18px;
+
+  padding:22px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+  transition:.25s;
+
+}
+
+.stat-card:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+
+}
+
+.icon{
+
+  width:64px;
+
+  height:64px;
+
+  border-radius:16px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:white;
+
+  font-size:26px;
+
+}
+
+.icon.blue{
+
+  background:#2563eb;
+
+}
+
+.icon.green{
+
+  background:#10b981;
+
+}
+
+.icon.orange{
+
+  background:#f59e0b;
+
+}
+
+.icon.red{
+
+  background:#ef4444;
+
+}
+
+.icon.purple{
+
+  background:#8b5cf6;
+
+}
+
+.content{
+
+  display:flex;
+
+  flex-direction:column;
+
+}
+
+.title{
+
+  color:#64748b;
+
+  font-size:14px;
+
+  margin-bottom:6px;
+
+}
+
+.value{
+
+  margin:0;
+
+  font-size:30px;
+
+  font-weight:700;
+
+  color:#1e293b;
+
+}

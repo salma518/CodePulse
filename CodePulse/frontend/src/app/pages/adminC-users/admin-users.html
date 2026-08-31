@@ -1,0 +1,144 @@
+<div class="page">
+
+  <div class="page-header">
+
+    <h1>Gestion des utilisateurs</h1>
+
+    <p>Consultez les utilisateurs de la plateforme.</p>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="card">
+      <h2>{{total}}</h2>
+      <span>Total</span>
+    </div>
+
+    <div class="card blue">
+      <h2>{{candidats}}</h2>
+      <span>Candidats</span>
+    </div>
+
+    <div class="card green">
+      <h2>{{collaborateurs}}</h2>
+      <span>Collaborateurs</span>
+    </div>
+
+    <div class="card orange">
+      <h2>{{managers}}</h2>
+      <span>Managers RH</span>
+    </div>
+
+    <div class="card purple">
+      <h2>{{admins}}</h2>
+      <span>Admins</span>
+    </div>
+
+  </div>
+
+  <div class="toolbar">
+
+    <input
+      [(ngModel)]="search"
+      (input)="onSearch()"
+      placeholder="Rechercher un utilisateur..."
+    >
+
+    <select [(ngModel)]="role" (change)="onRoleChange()">
+
+      <option value="ALL">Tous les rôles</option>
+
+      <option value="CANDIDAT">Candidat</option>
+
+      <option value="COLLABORATEUR">Collaborateur</option>
+
+      <option value="MANAGER_RH">Manager RH</option>
+
+      <option value="ADMIN_CHALLENGE">Admin Challenge</option>
+
+      <option value="ADMIN_FEEDBACK">Admin Feedback</option>
+
+    </select>
+
+  </div>
+
+  @if(loading){
+
+    <div class="loading">
+
+      Chargement...
+
+    </div>
+
+  } @else {
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Nom</th>
+
+        <th>Email</th>
+
+        <th>Rôle</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(user of users; track user.id){
+
+          <tr>
+
+            <td>
+
+              <strong>
+
+                {{user.prenom}} {{user.nom}}
+
+              </strong>
+
+            </td>
+
+            <td>
+
+              {{user.email}}
+
+            </td>
+
+            <td>
+
+            <span class="role">
+
+              {{user.role}}
+
+            </span>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+    <app-pagination
+
+      [page]="page"
+      [size]="size"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      (pageChange)="changePage($event)"
+      (sizeChange)="changeSize($event)">
+
+    </app-pagination>
+
+  }
+
+</div>
