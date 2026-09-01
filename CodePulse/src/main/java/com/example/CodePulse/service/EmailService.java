@@ -20,6 +20,7 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
     private final TemplateEngine templateEngine;
+    private final AccountActivationService accountActivationService;
 
     public void sendFeedbackEmail(Utilisateur utilisateur,
                                   CodingChallenge challenge) {
@@ -56,7 +57,7 @@ public class EmailService {
 
             helper.setTo(utilisateur.getEmail());
 
-            helper.setSubject("Feedback - Challenge terminé");
+            helper.setSubject("Feedback -" + challenge.getTitre());
 
             helper.setText(html, true);
 
@@ -133,15 +134,23 @@ public class EmailService {
 
         try {
 
+            // 1. Créer le token d'activation
+            String token =
+                    accountActivationService.createToken(utilisateur);
+
+            // 2. Encoder l'email pour l'URL
             String emailEncoded =
                     URLEncoder.encode(
                             utilisateur.getEmail(),
                             StandardCharsets.UTF_8
                     );
 
+            // 3. Construire le lien complet
             String url =
                     "http://localhost:4200/create-password"
-                            + "?email="
+                            + "?token="
+                            + token
+                            + "&email="
                             + emailEncoded
                             + "&challengeId="
                             + challenge.getChallengeId();
@@ -167,6 +176,11 @@ public class EmailService {
             context.setVariable(
                     "message",
                     "Votre compte vient d'être créé. Choisissez votre mot de passe afin d'accéder au formulaire."
+            );
+
+            context.setVariable(
+                    "challenge",
+                    challenge.getTitre()
             );
 
             context.setVariable(

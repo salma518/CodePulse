@@ -1,7 +1,8 @@
 /* ==========================================================
-   CODEPULSE FEEDBACK — DESIGN SYSTEM
-   Palette: near-black ink, indigo accent, mint success,
-   amber warning — an "editor window" identity.
+   CODEPULSE FEEDBACK — DESIGN SYSTEM (thème Capgemini)
+   Palette officielle : Capgemini Blue #0070AD, Vibrant Blue
+   #17ABDA — identité "editor window" conservée, accent
+   indigo remplacé par le bleu de marque Capgemini.
 ========================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
@@ -16,12 +17,14 @@
 
 .feedback-page{
 
-  --ink:#0b1020;
-  --ink-soft:#1c2340;
+  --ink:#041c32;
+  --ink-soft:#0a3559;
 
-  --accent:#4f46e5;
-  --accent-dark:#3730a3;
-  --accent-soft:#eef0ff;
+  /* Bleus officiels Capgemini */
+  --accent:#0070ad;
+  --accent-dark:#005b8a;
+  --accent-bright:#17abda;
+  --accent-soft:#e8f4fb;
 
   --mint:#10b981;
   --mint-soft:#e7f9f2;
@@ -32,16 +35,16 @@
   --coral:#ef4444;
   --coral-soft:#fde8e8;
 
-  --paper:#f5f6fb;
+  --paper:#f4f8fb;
   --card:#ffffff;
 
   --text:#0f1420;
-  --text-light:#68708a;
+  --text-light:#5c6b7d;
 
-  --line:#e6e8f2;
+  --line:#e0e9f1;
 
-  --shadow:0 20px 45px -12px rgba(11,16,32,.16);
-  --shadow-soft:0 10px 24px -8px rgba(11,16,32,.08);
+  --shadow:0 20px 45px -12px rgba(4,28,50,.18);
+  --shadow-soft:0 10px 24px -8px rgba(4,28,50,.10);
 
   --radius-lg:20px;
   --radius-md:14px;
@@ -85,7 +88,7 @@ PAGE
   align-items:flex-start;
   padding:56px 20px;
   background:
-    radial-gradient(circle at 15% 0%, rgba(79,70,229,.06), transparent 45%),
+    radial-gradient(circle at 15% 0%, rgba(0,112,173,.08), transparent 45%),
     var(--paper);
 }
 
@@ -144,8 +147,8 @@ TITLE BAR — signature element
   gap:9px;
   padding:6px 14px;
   border-radius:8px 8px 0 0;
-  background:rgba(255,255,255,.06);
-  color:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.08);
+  color:rgba(255,255,255,.78);
   font-family:var(--font-mono);
   font-size:12.5px;
   letter-spacing:.02em;
@@ -153,7 +156,7 @@ TITLE BAR — signature element
 
 .titlebar-tab i{
   font-size:12px;
-  color:var(--accent);
+  color:var(--accent-bright);
 }
 
 /* ==========================================================
@@ -162,7 +165,7 @@ HEADER
 
 .header{
   background:
-    linear-gradient(135deg, var(--ink) 0%, #151b36 55%, var(--ink-soft) 100%);
+    linear-gradient(135deg, var(--ink) 0%, #0a3559 55%, var(--accent-dark) 100%);
   color:white;
   padding:44px 45px 40px;
 }
@@ -177,8 +180,8 @@ HEADER
   width:64px;
   height:64px;
   border-radius:16px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);
   display:flex;
   justify-content:center;
   align-items:center;
@@ -187,7 +190,7 @@ HEADER
 
 .logo i{
   font-size:28px;
-  color:#a5b4fc;
+  color:var(--accent-bright);
 }
 
 .eyebrow{
@@ -196,7 +199,7 @@ HEADER
   font-size:11.5px;
   letter-spacing:.08em;
   text-transform:uppercase;
-  color:#a5b4fc;
+  color:var(--accent-bright);
   margin-bottom:8px;
 }
 
@@ -209,7 +212,7 @@ HEADER
 }
 
 .header p{
-  color:rgba(255,255,255,.72);
+  color:rgba(255,255,255,.75);
   font-size:15px;
   line-height:1.6;
 }
@@ -266,14 +269,14 @@ BARRE DE PROGRESSION
   width:100%;
   height:10px;
   border-radius:30px;
-  background:#eceefa;
+  background:#e4edf4;
   overflow:hidden;
 }
 
 .progress-value{
   height:100%;
   width:0;
-  background:linear-gradient(90deg, var(--accent), #818cf8);
+  background:linear-gradient(90deg, var(--accent), var(--accent-bright));
   border-radius:30px;
   transition:width .45s cubic-bezier(.16,1,.3,1);
 }
@@ -315,6 +318,10 @@ SECTIONS
   font-weight:700;
   color:var(--text);
   letter-spacing:-.01em;
+}
+
+.section-title i{
+  color:var(--accent);
 }
 
 .section-description{
@@ -409,23 +416,23 @@ LOADER
 
 .stars i{
   font-size:32px;
-  color:#dadef0;
+  color:#d6e3ec;
   cursor:pointer;
   transition:transform .2s ease, color .2s ease;
 }
 
 .stars i:hover{
   transform:scale(1.15);
-  color:#c7cdf0;
+  color:#b7cfe1;
 }
 
 .stars i.active{
-  color:var(--amber);
-  text-shadow:0 4px 10px rgba(245,158,11,.35);
+  color:var(--accent-bright);
+  text-shadow:0 4px 10px rgba(23,171,218,.35);
 }
 
 .stars i.active:hover{
-  color:var(--amber);
+  color:var(--accent-bright);
 }
 
 /* ===========================
@@ -452,7 +459,7 @@ textarea{
 }
 
 textarea::placeholder{
-  color:#9aa1b8;
+  color:#94a3b8;
 }
 
 textarea:focus,
@@ -460,7 +467,7 @@ select:focus{
   outline:none;
   background:var(--card);
   border-color:var(--accent);
-  box-shadow:0 0 0 4px rgba(79,70,229,.12);
+  box-shadow:0 0 0 4px rgba(0,112,173,.14);
 }
 
 /* ===========================
@@ -478,7 +485,7 @@ select:focus{
 }
 
 .question-card:hover{
-  border-color:#d3d7ef;
+  border-color:#bcd7e8;
   box-shadow:var(--shadow-soft);
 }
 
@@ -592,7 +599,7 @@ select:focus{
 .choice-card:has(input:checked){
   border-color:var(--accent);
   background:var(--accent-soft);
-  box-shadow:0 6px 16px rgba(79,70,229,.15);
+  box-shadow:0 6px 16px rgba(0,112,173,.18);
 }
 
 /* ===========================
@@ -647,17 +654,17 @@ FOOTER
 .submit-btn{
   background:linear-gradient(135deg, var(--accent), var(--accent-dark));
   color:white;
-  box-shadow:0 12px 24px rgba(79,70,229,.28);
+  box-shadow:0 12px 24px rgba(0,112,173,.30);
 }
 
 .submit-btn:hover:not(:disabled){
   transform:translateY(-2px);
-  box-shadow:0 16px 30px rgba(79,70,229,.36);
+  box-shadow:0 16px 30px rgba(0,112,173,.38);
 }
 
 .submit-btn:disabled{
-  background:#d7d9e6;
-  color:#9299b3;
+  background:#d7dde6;
+  color:#93a0b3;
   cursor:not-allowed;
   box-shadow:none;
   transform:none;
@@ -687,8 +694,8 @@ FOOTER
 
 ::-webkit-scrollbar{ width:9px; }
 ::-webkit-scrollbar-track{ background:var(--paper); }
-::-webkit-scrollbar-thumb{ background:#c3c8de; border-radius:20px; }
-::-webkit-scrollbar-thumb:hover{ background:#a4aad0; }
+::-webkit-scrollbar-thumb{ background:#b4c7d6; border-radius:20px; }
+::-webkit-scrollbar-thumb:hover{ background:#8fa9be; }
 
 /* ===========================
    FOCUS ACCESSIBILITÉ

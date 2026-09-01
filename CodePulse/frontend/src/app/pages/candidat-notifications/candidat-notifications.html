@@ -5,9 +5,7 @@
     <h1>Notifications</h1>
 
     <p>
-
       Consultez toutes vos notifications.
-
     </p>
 
   </div>
@@ -15,6 +13,7 @@
   <div class="filters">
 
     <button
+      type="button"
       [class.active]="filter==='ALL'"
       (click)="changeFilter('ALL')">
 
@@ -23,6 +22,7 @@
     </button>
 
     <button
+      type="button"
       [class.active]="filter==='UNREAD'"
       (click)="changeFilter('UNREAD')">
 
@@ -31,6 +31,7 @@
     </button>
 
     <button
+      type="button"
       [class.active]="filter==='READ'"
       (click)="changeFilter('READ')">
 
@@ -43,11 +44,8 @@
   @if(loading){
 
     <div class="loading">
-
       <i class="fa-solid fa-spinner fa-spin"></i>
-
       Chargement...
-
     </div>
 
   } @else {
@@ -55,11 +53,9 @@
     @if(filteredNotifications.length===0){
 
       <div class="empty">
-
         <i class="fa-regular fa-bell-slash"></i>
-
         <h3>Aucune notification</h3>
-
+        <p>Vous êtes à jour, rien à signaler pour le moment.</p>
       </div>
 
     } @else {
@@ -73,30 +69,31 @@
             [class.unread]="notification.statut==='EN_ATTENTE'">
 
             <div class="icon">
-
               <i class="fa-solid fa-code"></i>
-
             </div>
 
             <div class="content">
 
-              <h3>
+              <div class="content-top">
 
-                {{notification.challengeTitre}}
+                <h3>
+                  {{notification.challengeTitre}}
+                </h3>
 
-              </h3>
+                @if(notification.statut==='EN_ATTENTE'){
+                  <span class="unread-dot" title="Non lu"></span>
+                }
+
+              </div>
 
               <p>
-
                 {{notification.message}}
-
               </p>
 
-              <span>
-
-                                {{notification.dateEnvoi | date:'dd/MM/yyyy HH:mm'}}
-
-                            </span>
+              <span class="date">
+                <i class="fa-regular fa-clock"></i>
+                {{notification.dateEnvoi | date:'dd/MM/yyyy à HH:mm'}}
+              </span>
 
             </div>
 
@@ -105,9 +102,11 @@
               @if(notification.statut==="EN_ATTENTE"){
 
                 <button
+                  type="button"
                   class="read"
                   (click)="markAsRead(notification)">
 
+                  <i class="fa-solid fa-check"></i>
                   Marquer comme lu
 
                 </button>
@@ -115,9 +114,11 @@
               }
 
               <a
+                class="open"
                 [routerLink]="['/feedback',notification.challengeId]">
 
                 Ouvrir
+                <i class="fa-solid fa-arrow-right"></i>
 
               </a>
 
@@ -140,7 +141,7 @@
       (sizeChange)="changeSize($event)">
 
     </app-pagination>
-  }
 
+  }
 
 </div>

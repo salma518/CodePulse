@@ -17,13 +17,60 @@ public class AccountActivationService {
 
     public String createToken(Utilisateur utilisateur) {
 
-        String token = UUID.randomUUID().toString();
+        /*
+         * Un utilisateur ne doit avoir qu'un seul token d'activation.
+         * Si un token existe déjà, on le réutilise ou on le régénère
+         * s'il est expiré/utilisé.
+         */
 
         AccountActivationToken activationToken =
+                tokenRepository.findByUtilisateur(utilisateur)
+                        .orElse(null);
+
+        // --------------------------------------------------
+        // TOKEN EXISTANT
+        // --------------------------------------------------
+
+        if (activationToken != null) {
+
+            // Token encore valide
+            if (!Boolean.TRUE.equals(activationToken.getUsed())
+                    && activationToken.getExpiration()
+                    .isAfter(LocalDateTime.now())) {
+
+                return activationToken.getToken();
+            }
+
+            // Token utilisé ou expiré :
+            // on génère un nouveau token dans la même ligne
+            activationToken.setToken(
+                    UUID.randomUUID().toString()
+            );
+
+            activationToken.setExpiration(
+                    LocalDateTime.now().plusHours(24)
+            );
+
+            activationToken.setUsed(false);
+
+            tokenRepository.save(activationToken);
+
+            return activationToken.getToken();
+        }
+
+        // --------------------------------------------------
+        // PREMIER TOKEN DE L'UTILISATEUR
+        // --------------------------------------------------
+
+        String token = UUID.randomUUID().toString();
+
+        activationToken =
                 AccountActivationToken.builder()
                         .token(token)
                         .utilisateur(utilisateur)
-                        .expiration(LocalDateTime.now().plusHours(24))
+                        .expiration(
+                                LocalDateTime.now().plusHours(24)
+                        )
                         .used(false)
                         .build();
 
@@ -43,6 +90,7 @@ public class AccountActivationService {
                         );
 
         if (Boolean.TRUE.equals(activationToken.getUsed())) {
+
             throw new RuntimeException(
                     "Ce lien a déjà été utilisé"
             );
@@ -57,6 +105,14 @@ public class AccountActivationService {
         }
 
         return activationToken;
+    }
+
+    public Utilisateur getUtilisateurFromToken(String token) {
+
+        AccountActivationToken activationToken =
+                findValidToken(token);
+
+        return activationToken.getUtilisateur();
     }
 
     public void markUsed(AccountActivationToken token) {

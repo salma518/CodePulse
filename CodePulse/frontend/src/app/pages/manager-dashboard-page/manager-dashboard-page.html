@@ -1,165 +1,231 @@
 @if (loading) {
 
-  <div class="loading-container">
-
+  <div class="state-container">
     <div class="loader"></div>
-
-    <p>Chargement du dashboard...</p>
-
+    <h3>Chargement du dashboard</h3>
+    <p>Récupération des données en cours...</p>
   </div>
 
 }
-
 @else if (error) {
 
-  <div class="error-container">
+  <div class="state-container error-state">
+    <div class="state-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
 
-    <i class="fa-solid fa-circle-exclamation"></i>
+    <h2>Une erreur est survenue</h2>
+    <p>{{ error }}</p>
 
-    <h2>{{ error }}</h2>
-
-    <button
-      class="btn-refresh"
-      (click)="refresh()">
-
+    <button class="btn-primary" (click)="refresh()">
+      <i class="fa-solid fa-rotate-right"></i>
       Réessayer
-
     </button>
-
   </div>
 
 }
-
 @else if (dashboard) {
 
   <div class="dashboard-page">
 
-    <!-- ========================= -->
-    <!-- HEADER -->
-    <!-- ========================= -->
+    <!-- ================= HEADER ================= -->
 
-    <div class="page-header">
+    <header class="page-header">
 
-      <div>
+      <div class="header-content">
 
-        <h1>
+        <div class="header-icon">
           <i class="fa-solid fa-chart-line"></i>
-          Dashboard Manager
-        </h1>
+        </div>
 
-        <p>
-          Vue globale des candidats, challenges et feedbacks.
-        </p>
+        <div>
+          <span class="eyebrow">MANAGER SPACE</span>
+
+          <h1>Dashboard Manager</h1>
+
+          <p>
+            Vue globale des candidats, challenges et feedbacks.
+          </p>
+        </div>
 
       </div>
 
       <button
-        class="btn-refresh"
+        class="btn-primary"
         (click)="refresh()">
 
         <i class="fa-solid fa-rotate-right"></i>
 
-        Actualiser
+        <span>Actualiser</span>
 
       </button>
 
-    </div>
+    </header>
 
-    <!-- ========================= -->
-    <!-- KPI -->
-    <!-- ========================= -->
+
+    <!-- ================= KPI ================= -->
 
     <section class="stats-grid">
 
-      <app-manager-stat-card
-        title="Candidats"
-        [value]="dashboard.totalCandidats"
-        icon="fa-solid fa-users"
-        color="blue">
-      </app-manager-stat-card>
+      <div class="stat-wrapper">
+        <app-manager-stat-card
+          title="Candidats"
+          [value]="dashboard.totalCandidats"
+          icon="fa-solid fa-users"
+          color="blue">
+        </app-manager-stat-card>
 
-      <app-manager-stat-card
-        title="Challenges"
-        [value]="dashboard.totalChallenges"
-        icon="fa-solid fa-code"
-        color="green">
-      </app-manager-stat-card>
-
-      <app-manager-stat-card
-        title="Feedbacks"
-        [value]="dashboard.totalFeedbacks"
-        icon="fa-solid fa-comments"
-        color="orange">
-      </app-manager-stat-card>
-
-      <app-manager-stat-card
-        title="Moyenne"
-        [value]="dashboard.moyenneFeedback"
-        icon="fa-solid fa-star"
-        color="purple">
-      </app-manager-stat-card>
-
-    </section>
-
-    <!-- ========================= -->
-    <!-- CHARTS -->
-    <!-- ========================= -->
-
-    <section class="charts-grid">
-
-      <div class="chart-card">
-
-        <h2>
-
-          Evolution des feedbacks
-
-        </h2>
-
-        <app-manager-feedback-chart
-          [labels]="dashboard.feedbackLabels"
-          [values]="dashboard.feedbackValues">
-        </app-manager-feedback-chart>
-
+        <div class="stat-accent blue"></div>
       </div>
 
-      <div class="chart-card">
-        <h2>
+      <div class="stat-wrapper">
+        <app-manager-stat-card
+          title="Challenges"
+          [value]="dashboard.totalChallenges"
+          icon="fa-solid fa-code"
+          color="green">
+        </app-manager-stat-card>
 
-          Etat des challenges
+        <div class="stat-accent cyan"></div>
+      </div>
 
-        </h2>
+      <div class="stat-wrapper">
+        <app-manager-stat-card
+          title="Feedbacks"
+          [value]="dashboard.totalFeedbacks"
+          icon="fa-solid fa-comments"
+          color="orange">
+        </app-manager-stat-card>
 
-        <app-manager-challenge-chart
-          [termine]="dashboard.challengesTermines"
-          [enCours]="dashboard.challengesEnCours"
-          [nonSoumis]="dashboard.challengesNonSoumis">
-        </app-manager-challenge-chart>
+        <div class="stat-accent purple"></div>
+      </div>
 
+      <div class="stat-wrapper">
+        <app-manager-stat-card
+          title="Moyenne"
+          [value]="dashboard.moyenneFeedback"
+          icon="fa-solid fa-star"
+          color="purple">
+        </app-manager-stat-card>
+
+        <div class="stat-accent blue"></div>
       </div>
 
     </section>
 
-    <!-- ========================= -->
-    <!-- TABLE -->
-    <!-- ========================= -->
 
-    <section class="table-section">
+    <!-- ================= ANALYTICS ================= -->
 
-      <div class="table-header">
+    <section class="analytics-grid">
 
-        <h2>
+      <!-- FEEDBACK -->
 
-          Derniers feedbacks
+      <article class="dashboard-card">
 
-        </h2>
+        <div class="card-header">
+
+          <div>
+            <span class="card-label">ANALYTICS</span>
+
+            <h2>Évolution des feedbacks</h2>
+
+            <p>
+              Suivi des feedbacks au fil du temps
+            </p>
+          </div>
+
+          <button class="period-selector">
+            6 derniers mois
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+        </div>
+
+        <div class="chart-container">
+
+          <app-manager-feedback-chart
+            [labels]="dashboard.feedbackLabels"
+            [values]="dashboard.feedbackValues">
+          </app-manager-feedback-chart>
+
+        </div>
+
+      </article>
+
+
+      <!-- CHALLENGES -->
+
+      <article class="dashboard-card">
+
+        <div class="card-header">
+
+          <div>
+            <span class="card-label">PERFORMANCE</span>
+
+            <h2>État des challenges</h2>
+
+            <p>
+              Répartition des challenges
+            </p>
+          </div>
+
+        </div>
+
+        <div class="chart-container">
+
+          <app-manager-challenge-chart
+            [termine]="dashboard.challengesTermines"
+            [enCours]="dashboard.challengesEnCours"
+            [nonSoumis]="dashboard.challengesNonSoumis">
+          </app-manager-challenge-chart>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ================= FEEDBACK TABLE ================= -->
+
+    <section class="dashboard-card feedback-section">
+
+      <div class="card-header">
+
+        <div>
+          <span class="card-label">ACTIVITÉ RÉCENTE</span>
+
+          <h2>Derniers feedbacks</h2>
+
+          <p>
+            Les derniers retours enregistrés sur les challenges
+          </p>
+        </div>
+
+        <button class="btn-secondary">
+          Voir tout
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
 
       </div>
 
-      <app-manager-feedback-table
-        [feedbacks]="dashboard.latestFeedbacks">
-      </app-manager-feedback-table>
+      <div class="table-wrapper">
+
+        <app-manager-feedback-table
+          [feedbacks]="dashboard.latestFeedbacks">
+        </app-manager-feedback-table>
+
+      </div>
 
     </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+      <span>© 2026 Capgemini</span>
+      <span>Dashboard Manager</span>
+    </footer>
 
   </div>
 

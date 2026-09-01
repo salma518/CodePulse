@@ -76,10 +76,34 @@ export class Login {
 
       },
 
-      error:(err)=>{
+      error: (err) => {
 
-        alert("Email ou mot de passe incorrect");
+        console.error('Erreur de connexion :', err);
 
+        if (err.status === 403) {
+
+          alert(
+            err.error?.message ||
+            'Votre compte est désactivé.'
+          );
+
+          return;
+        }
+
+        if (err.status === 401) {
+
+          alert(
+            err.error?.message ||
+            'Email ou mot de passe incorrect.'
+          );
+
+          return;
+        }
+
+        alert(
+          err.error?.message ||
+          'Une erreur est survenue lors de la connexion.'
+        );
       }
 
     });

@@ -55,7 +55,57 @@ public class QuestionHistoryService {
         historyRepository.save(history);
     }
 
-    // TOUT L'HISTORIQUE
+//    // TOUT L'HISTORIQUE
+//    public Page<QuestionHistoryDto> findAll(
+//            int page,
+//            int size
+//    ) {
+//
+//        Pageable pageable =
+//                PageRequest.of(
+//                        page,
+//                        size,
+//                        Sort.by(
+//                                Sort.Direction.DESC,
+//                                "dateAction"
+//                        )
+//                );
+//
+//        return historyRepository
+//                .findAllByOrderByDateActionDesc(pageable)
+//                .map(this::toDto);
+//    }
+//
+//    // HISTORIQUE PAR ACTION
+//    public Page<QuestionHistoryDto> findByAction(
+//            QuestionAction action,
+//            int page,
+//            int size
+//    ) {
+//
+//        Pageable pageable =
+//                PageRequest.of(
+//                        page,
+//                        size,
+//                        Sort.by(
+//                                Sort.Direction.DESC,
+//                                "dateAction"
+//                        )
+//                );
+//
+//        return historyRepository
+//                .findByActionOrderByDateActionDesc(
+//                        action,
+//                        pageable
+//                )
+//                .map(this::toDto);
+//    }
+
+
+    // ============================================================
+// TOUT L'HISTORIQUE
+// ============================================================
+
     public Page<QuestionHistoryDto> findAll(
             int page,
             int size
@@ -76,7 +126,11 @@ public class QuestionHistoryService {
                 .map(this::toDto);
     }
 
-    // HISTORIQUE PAR ACTION
+
+// ============================================================
+// HISTORIQUE PAR ACTION
+// ============================================================
+
     public Page<QuestionHistoryDto> findByAction(
             QuestionAction action,
             int page,
@@ -95,6 +149,75 @@ public class QuestionHistoryService {
 
         return historyRepository
                 .findByActionOrderByDateActionDesc(
+                        action,
+                        pageable
+                )
+                .map(this::toDto);
+    }
+
+
+// ============================================================
+// RECHERCHE
+// ============================================================
+
+    public Page<QuestionHistoryDto> search(
+            String search,
+            int page,
+            int size
+    ) {
+
+        if (search == null) {
+            search = "";
+        }
+
+        search = search.trim();
+
+        Pageable pageable =
+                PageRequest.of(
+                        page,
+                        size,
+                        Sort.by(
+                                Sort.Direction.DESC,
+                                "dateAction"
+                        )
+                );
+
+        return historyRepository
+                .search(search, pageable)
+                .map(this::toDto);
+    }
+
+
+// ============================================================
+// RECHERCHE + ACTION
+// ============================================================
+
+    public Page<QuestionHistoryDto> searchByAction(
+            String search,
+            QuestionAction action,
+            int page,
+            int size
+    ) {
+
+        if (search == null) {
+            search = "";
+        }
+
+        search = search.trim();
+
+        Pageable pageable =
+                PageRequest.of(
+                        page,
+                        size,
+                        Sort.by(
+                                Sort.Direction.DESC,
+                                "dateAction"
+                        )
+                );
+
+        return historyRepository
+                .searchByAction(
+                        search,
                         action,
                         pageable
                 )

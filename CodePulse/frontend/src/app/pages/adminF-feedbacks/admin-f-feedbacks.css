@@ -63,7 +63,7 @@ table{
 }
 
 thead{
-  background:#1f4ed8;
+  background:#0070ad;
   color:white;
 }
 
@@ -124,7 +124,7 @@ th{
   border-radius:8px;
   cursor:pointer;
   color:white;
-  background:#2563eb;
+  background:#0070ad;
   transition:.25s;
 }
 
@@ -212,7 +212,7 @@ th{
 
   border-radius:8px;
 
-  background:#2563eb;
+  background:#0070ad;
 
   color:white;
 
@@ -317,7 +317,7 @@ th{
 =========================== */
 
 .answer-card{
-  border-left:5px solid #2563eb;
+  border-left:5px solid #0070ad;
   background:#f8fafc;
   border-radius:10px;
   padding:15px;

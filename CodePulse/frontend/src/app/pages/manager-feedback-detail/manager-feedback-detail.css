@@ -46,7 +46,7 @@ body{
 
   font-weight:600;
 
-  color:#2563eb;
+  color:#0070ad;
 
 }
 
@@ -88,7 +88,7 @@ body{
 
 .page-header i{
 
-  color:#2563eb;
+  color:#0070ad;
 
   margin-right:10px;
 
@@ -112,7 +112,7 @@ body{
 
   border-radius:12px;
 
-  background:#2563eb;
+  background:#0070ad;
 
   color:white;
 
@@ -198,7 +198,7 @@ body{
 
   align-items:center;
 
-  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  background:linear-gradient(135deg,#0070ad,#17ABDA);
 
   color:white;
 
@@ -274,7 +274,7 @@ body{
 
 .summary-card h2 i{
 
-  color:#2563eb;
+  color:#0070ad;
 
 }
 
@@ -286,7 +286,7 @@ body{
 
   font-weight:bold;
 
-  color:#2563eb;
+  color:#0070ad;
 
 }
 
@@ -415,7 +415,7 @@ body{
 
 .card-header i{
 
-  color:#2563eb;
+  color:#0070ad;
 
 }
 
@@ -427,7 +427,7 @@ body{
 
   background:#f8fafc;
 
-  border-left:5px solid #2563eb;
+  border-left:5px solid #0070ad;
 
   border-radius:12px;
 
@@ -531,7 +531,7 @@ body{
 
   background:#dbeafe;
 
-  color:#2563eb;
+  color:#0070ad;
 
   border-radius:25px;
 

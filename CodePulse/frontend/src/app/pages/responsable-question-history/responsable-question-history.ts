@@ -1,11 +1,12 @@
 import {
   Component,
   OnInit,
-  inject, ChangeDetectorRef
+  inject,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import {
-  FormsModule,
+  FormsModule
 } from '@angular/forms';
 
 import {
@@ -19,7 +20,11 @@ import {
 import {
   Page
 } from '../../models/Page';
-import {PaginationComponent} from '../../components/pagination/pagination';
+
+import {
+  PaginationComponent
+} from '../../components/pagination/pagination';
+
 
 @Component({
   selector: 'app-responsable-question-history',
@@ -34,10 +39,27 @@ import {PaginationComponent} from '../../components/pagination/pagination';
 export class ResponsableQuestionHistoryComponent
   implements OnInit {
 
+  // ============================================================
+  // SERVICES
+  // ============================================================
+
   private readonly service =
     inject(ResponsableService);
 
+  private readonly cdr =
+    inject(ChangeDetectorRef);
+
+
+  // ============================================================
+  // DONNÉES
+  // ============================================================
+
   histories: QuestionHistory[] = [];
+
+
+  // ============================================================
+  // PAGINATION
+  // ============================================================
 
   page = 0;
 
@@ -47,15 +69,15 @@ export class ResponsableQuestionHistoryComponent
 
   totalElements = 0;
 
+
+  // ============================================================
+  // FILTRES
+  // ============================================================
+
+  search = '';
+
   selectedAction = '';
 
-  loading = false;
-
-  error = '';
-
-  constructor(
-    private cdr: ChangeDetectorRef
-  ) {}
   actions: string[] = [
     'CREATION',
     'MODIFICATION',
@@ -63,14 +85,53 @@ export class ResponsableQuestionHistoryComponent
     'ARCHIVAGE'
   ];
 
+
+  // ============================================================
+  // ÉTAT
+  // ============================================================
+
+  loading = false;
+
+  error = '';
+
+
+  // ============================================================
+  // INITIALISATION
+  // ============================================================
+
   ngOnInit(): void {
+
     this.loadHistory();
+
   }
+
+
+  // ============================================================
+  // CHARGEMENT DE L'HISTORIQUE
+  // ============================================================
 
   loadHistory(): void {
 
     this.loading = true;
+
     this.error = '';
+
+    const search =
+      this.search.trim();
+
+
+    /*
+     * S'il y a une action sélectionnée :
+     *
+     * GET /question-history/action
+     *
+     * Sinon :
+     *
+     * GET /question-history
+     *
+     * Dans les deux cas, la recherche est envoyée
+     * au backend.
+     */
 
     const request =
       this.selectedAction
@@ -78,17 +139,22 @@ export class ResponsableQuestionHistoryComponent
         ? this.service.getQuestionHistoryByAction(
           this.selectedAction,
           this.page,
-          this.size
+          this.size,
+          search
         )
 
         : this.service.getQuestionHistory(
           this.page,
-          this.size
+          this.size,
+          search
         );
+
 
     request.subscribe({
 
-      next: (response: Page<QuestionHistory>) => {
+      next: (
+        response: Page<QuestionHistory>
+      ) => {
 
         this.histories =
           response.content;
@@ -100,7 +166,9 @@ export class ResponsableQuestionHistoryComponent
           response.totalElements;
 
         this.loading = false;
+
         this.cdr.detectChanges();
+
       },
 
       error: error => {
@@ -114,16 +182,57 @@ export class ResponsableQuestionHistoryComponent
           'Impossible de charger l’historique.';
 
         this.loading = false;
+
+        this.cdr.detectChanges();
+
       }
 
     });
+
   }
+
+
+  // ============================================================
+  // RECHERCHE INSTANTANÉE
+  // ============================================================
+
+  onSearch(): void {
+
+    /*
+     * Dès que l'utilisateur tape une lettre,
+     * on revient à la première page.
+     */
+    this.page = 0;
+
+
+    /*
+     * Appel API immédiat.
+     */
+    this.loadHistory();
+
+  }
+
+
+  // ============================================================
+  // CHANGEMENT D'ACTION
+  // ============================================================
 
   onActionChange(): void {
 
     this.page = 0;
+
+    /*
+     * L'action sélectionnée + la recherche actuelle
+     * sont envoyées immédiatement à l'API.
+     */
     this.loadHistory();
+
   }
+
+
+  // ============================================================
+  // PAGINATION
+  // ============================================================
 
   goToPage(page: number): void {
 
@@ -136,8 +245,17 @@ export class ResponsableQuestionHistoryComponent
 
     this.page = page;
 
+    /*
+     * Nouvel appel API.
+     */
     this.loadHistory();
+
   }
+
+
+  // ============================================================
+  // CHANGEMENT DE TAILLE
+  // ============================================================
 
   changeSize(size: number): void {
 
@@ -145,9 +263,51 @@ export class ResponsableQuestionHistoryComponent
 
     this.page = 0;
 
+    /*
+     * Nouvel appel API.
+     */
     this.loadHistory();
 
   }
+
+
+  // ============================================================
+  // ACTUALISER
+  // ============================================================
+
+  refresh(): void {
+
+    /*
+     * Recharge les données avec les filtres actuels.
+     */
+    this.loadHistory();
+
+  }
+
+
+  // ============================================================
+  // RÉINITIALISER LES FILTRES
+  // ============================================================
+
+  clearFilters(): void {
+
+    this.search = '';
+
+    this.selectedAction = '';
+
+    this.page = 0;
+
+    /*
+     * Appel API pour récupérer tout l'historique.
+     */
+    this.loadHistory();
+
+  }
+
+
+  // ============================================================
+  // FORMAT ACTION
+  // ============================================================
 
   formatAction(action: string): string {
 
@@ -164,7 +324,13 @@ export class ResponsableQuestionHistoryComponent
     };
 
     return labels[action] || action;
+
   }
+
+
+  // ============================================================
+  // FORMAT DATE
+  // ============================================================
 
   formatDate(date: string): string {
 
@@ -181,5 +347,18 @@ export class ResponsableQuestionHistoryComponent
     ).format(
       new Date(date)
     );
+
   }
+
+  onSearchChange(): void {
+    this.page = 0;
+    this.loadHistory();
+  }
+
+  clearSearch(): void {
+    this.search = '';
+    this.page = 0;
+    this.loadHistory();
+  }
+
 }

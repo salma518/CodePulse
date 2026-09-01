@@ -232,7 +232,7 @@ td {
 
   border: 3px solid #dbeafe;
 
-  border-top-color: #2563eb;
+  border-top-color: #0070ad;
 
   border-radius: 50%;
 
@@ -292,9 +292,9 @@ td {
 }
 
 .pagination button.active {
-  background: #2563eb;
+  background: #0070ad;
 
-  border-color: #2563eb;
+  border-color: #0070ad;
 
   color: white;
 }
@@ -303,6 +303,152 @@ td {
   opacity: .4;
 
   cursor: not-allowed;
+}
+
+/* ============================================================
+   BARRE DE RECHERCHE
+   ============================================================ */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 280px;
+  max-width: 500px;
+}
+/* Icône recherche */
+.search-box::before {
+  content: '⌕';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 22px;
+  pointer-events: none;
+}
+/* Input */
+.search-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 42px 11px 42px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+/* Placeholder */
+.search-box input::placeholder {
+  color: #9ca3af;
+}
+/* Focus */
+.search-box input:focus {
+  border-color: #0070ad;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, .10);
+  background: #ffffff;
+}
+/* Hover */
+.search-box input:hover:not(:focus) {
+  border-color: #9ca3af;
+}
+/* ============================================================
+   BOUTON EFFACER
+   ============================================================ */
+.search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+.search-clear:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+/* ============================================================
+   FILTRES
+   ============================================================ */
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 18px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+/* Le champ recherche */
+.filters .search-box {
+  align-self: flex-end;
+}
+/* Select */
+.filters select {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #374151;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+.filters select:focus {
+  border-color: #0070ad;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, .10);
+}
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box {
+    max-width: none;
+    width: 100%;
+  }
+  .filters select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  .history-page {
+    padding: 20px;
+  }
+  .filters {
+    padding: 14px;
+    gap: 12px;
+  }
+  .search-box input {
+    padding: 10px 40px;
+  }
 }
 
 @keyframes spin {

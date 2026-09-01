@@ -41,7 +41,11 @@ public class UtilisateurController {
             String search,
 
             @RequestParam(required = false)
-            Role role
+            Role role,
+
+            @RequestParam(required = false)
+            Boolean actif
+
 
     ){
 
@@ -49,7 +53,8 @@ public class UtilisateurController {
                 page -1,
                 size,
                 search,
-                role
+                role,
+                actif
         );
 
     }
@@ -130,8 +135,8 @@ public class UtilisateurController {
     }
 
 
-    @PatchMapping("/{id}/activation")
-    @PreAuthorize("hasRole('RESPONSABLE')")
+//    @PatchMapping("/{id}/activation")
+//    @PreAuthorize("hasRole('RESPONSABLE')")
 //    public ResponseEntity<Void> toggleActivation(
 //            @PathVariable Long id
 //    ) {
@@ -141,54 +146,65 @@ public class UtilisateurController {
 //        return ResponseEntity.ok().build();
 //    }
 
-    public void toggleActivation(Long id) {
+//    public void toggleActivation(Long id) {
+//
+//        Utilisateur utilisateur =
+//
+//                utilisateurRepository.findById(id)
+//
+//                        .orElseThrow(() ->
+//
+//                                new RuntimeException(
+//
+//                                        "Utilisateur introuvable"
+//
+//                                )
+//
+//                        );
+//
+//        if (utilisateur.getRole() == Role.RESPONSABLE) {
+//
+//            throw new RuntimeException(
+//
+//                    "Impossible de modifier l'activation du responsable."
+//
+//            );
+//
+//        }
+//
+//        if (Boolean.TRUE.equals(utilisateur.getArchived())) {
+//
+//            throw new RuntimeException(
+//
+//                    "Impossible de modifier un utilisateur archivé."
+//
+//            );
+//
+//        }
+//
+//        utilisateur.setActif(
+//
+//                !Boolean.TRUE.equals(
+//
+//                        utilisateur.getActif()
+//
+//                )
+//
+//        );
+//
+//        utilisateurRepository.save(utilisateur);
+//
+//    }
 
-        Utilisateur utilisateur =
+    @PatchMapping("/{id}/activation")
+    @PreAuthorize("hasRole('RESPONSABLE')")
+    public ResponseEntity<Void> toggleActivation(
+            @PathVariable("id") Long id
+    ) {
 
-                utilisateurRepository.findById(id)
+        service.toggleActivation(id);
 
-                        .orElseThrow(() ->
-
-                                new RuntimeException(
-
-                                        "Utilisateur introuvable"
-
-                                )
-
-                        );
-
-        if (utilisateur.getRole() == Role.RESPONSABLE) {
-
-            throw new RuntimeException(
-
-                    "Impossible de modifier l'activation du responsable."
-
-            );
-
-        }
-
-        if (Boolean.TRUE.equals(utilisateur.getArchived())) {
-
-            throw new RuntimeException(
-
-                    "Impossible de modifier un utilisateur archivé."
-
-            );
-
-        }
-
-        utilisateur.setActif(
-
-                !Boolean.TRUE.equals(
-
-                        utilisateur.getActif()
-
-                )
-
-        );
-
-        utilisateurRepository.save(utilisateur);
-
+        return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/{id}/archive")

@@ -62,6 +62,13 @@ public class AuthService {
                                 )
                         );
 
+        if (!Boolean.TRUE.equals(utilisateur.getActif())) {
+
+            throw new AccountDisabledException(
+                    "Votre compte est désactivé."
+            );
+        }
+
         boolean passwordCorrect =
                 passwordEncoder.matches(
                         request.getPassword(),
@@ -72,13 +79,6 @@ public class AuthService {
 
             throw new InvalidCredentialsException(
                     "Email ou mot de passe incorrect"
-            );
-        }
-
-        if (!Boolean.TRUE.equals(utilisateur.getActif())) {
-
-            throw new AccountDisabledException(
-                    "Votre compte est désactivé."
             );
         }
 

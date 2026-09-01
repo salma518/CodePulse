@@ -3,56 +3,70 @@
   @if(loading){
 
     <div class="loading">
-
       <i class="fa-solid fa-spinner fa-spin"></i>
-
       Chargement...
-
     </div>
 
   } @else {
+
+    <!-- ================= FIL D'ARIANE ================= -->
+
+    <a routerLink="/candidat/feedbacks" class="breadcrumb">
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour à mes feedbacks
+    </a>
+
+    <!-- ================= HEADER ================= -->
 
     <div class="header">
 
       <div>
 
         <h1>
-
           {{feedback?.challenge}}
-
         </h1>
 
         <p>
-
+          <i class="fa-regular fa-calendar"></i>
           Créé le
-
-          {{feedback?.createdAt | date:'dd/MM/yyyy HH:mm'}}
-
+          {{feedback?.createdAt | date:'dd/MM/yyyy à HH:mm'}}
         </p>
 
       </div>
 
-      <span class="status">
+      <span
+        class="status"
+        [ngClass]="{
+          'success': feedback?.statut === 'SOUMIS',
+          'warning': feedback?.statut === 'EN_COURS',
+          'secondary': feedback?.statut === 'NON_SOUMIS'
+        }">
 
-        {{feedback?.statut}}
+        <i class="fa-solid fa-circle"></i>
+
+        {{feedback?.statut === 'SOUMIS' ? 'Soumis' :
+        feedback?.statut === 'EN_COURS' ? 'En cours' :
+          'Non soumis'}}
 
       </span>
 
     </div>
 
-    <!-- Informations -->
+    <!-- ================= INFORMATIONS ================= -->
 
     <div class="card">
 
-      <h2>
-
-        Informations
-
-      </h2>
+      <div class="card-title">
+        <i class="fa-solid fa-circle-info"></i>
+        <h2>Informations</h2>
+      </div>
 
       <div class="row">
 
-        <label>Challenge</label>
+        <label>
+          <i class="fa-solid fa-laptop-code"></i>
+          Challenge
+        </label>
 
         <span>{{feedback?.challenge}}</span>
 
@@ -60,57 +74,82 @@
 
       <div class="row">
 
-        <label>Note globale</label>
+        <label>
+          <i class="fa-solid fa-star"></i>
+          Note globale
+        </label>
 
-        <span>{{feedback?.noteGlobale}} / 10</span>
+        <div class="score">
+
+          <div class="score-bar">
+            <div
+              class="score-value"
+              [style.width.%]="(feedback?.noteGlobale || 0) * 10">
+            </div>
+          </div>
+
+          <span class="score-text">{{feedback?.noteGlobale}} / 10</span>
+
+        </div>
 
       </div>
 
       <div class="row">
 
-        <label>Commentaire</label>
+        <label>
+          <i class="fa-solid fa-comment"></i>
+          Commentaire
+        </label>
 
-        <p>
-
-          {{feedback?.commentaire}}
-
-        </p>
+        @if(feedback?.commentaire){
+          <p>
+            {{feedback?.commentaire}}
+          </p>
+        } @else {
+          <p class="muted">
+            Aucun commentaire renseigné.
+          </p>
+        }
 
       </div>
 
     </div>
 
-    <!-- Réponses -->
+    <!-- ================= REPONSES ================= -->
 
     <div class="card">
 
-      <h2>
-
-        Mes réponses
-
-      </h2>
+      <div class="card-title">
+        <i class="fa-solid fa-list-check"></i>
+        <h2>Mes réponses</h2>
+      </div>
 
       @if(feedback?.reponses?.length){
 
-        @for(reponse of feedback?.reponses;track reponse.questionId){
+        @for(reponse of feedback?.reponses; track reponse.questionId; let i = $index){
 
           <div class="question">
 
+            <span class="question-number">Question {{i + 1}}</span>
+
             <h3>
-
               {{reponse.question}}
-
             </h3>
 
             <p>
-
               {{reponse.valeur}}
-
             </p>
 
           </div>
 
         }
+
+      } @else {
+
+        <div class="empty">
+          <i class="fa-regular fa-circle-question"></i>
+          <p>Aucune réponse enregistrée pour ce feedback.</p>
+        </div>
 
       }
 
@@ -121,11 +160,8 @@
       <a
         routerLink="/candidat/feedbacks"
         class="back">
-
         <i class="fa-solid fa-arrow-left"></i>
-
         Retour
-
       </a>
 
     </div>

@@ -59,7 +59,8 @@ export class ResponsableService {
     frontendPage: number,
     size: number,
     search: string = '',
-    role?: string
+    role?: string,
+    actif?:boolean
   ): Observable<Page<Utilisateur>> {
     let params =
       new HttpParams()
@@ -88,6 +89,10 @@ export class ResponsableService {
           'role',
           role
         );
+    }
+
+    if (actif !== undefined){
+      params = params.set('actif', actif.toString());
     }
 
     return this.http.get<Page<Utilisateur>>(
@@ -212,15 +217,29 @@ export class ResponsableService {
   // HISTORIQUE QUESTIONS
   // ============================================================
 
+// ============================================================
+// HISTORIQUE QUESTIONS
+// ============================================================
+
   getQuestionHistory(
     page: number,
-    size: number
+    size: number,
+    search: string = ''
   ): Observable<Page<QuestionHistory>> {
 
-    const params =
+    let params =
       new HttpParams()
-        .set('page', page +1)
+        .set('page', page + 1)
         .set('size', size);
+
+    if (search.trim()) {
+
+      params =
+        params.set(
+          'search',
+          search.trim()
+        );
+    }
 
     return this.http.get<Page<QuestionHistory>>(
       `${this.apiUrl}/responsable/question-history`,
@@ -230,17 +249,28 @@ export class ResponsableService {
     );
   }
 
+
   getQuestionHistoryByAction(
     action: string,
     page: number,
-    size: number
+    size: number,
+    search: string = ''
   ): Observable<Page<QuestionHistory>> {
 
-    const params =
+    let params =
       new HttpParams()
         .set('action', action)
-        .set('page', page +1)
+        .set('page', page + 1)
         .set('size', size);
+
+    if (search.trim()) {
+
+      params =
+        params.set(
+          'search',
+          search.trim()
+        );
+    }
 
     return this.http.get<Page<QuestionHistory>>(
       `${this.apiUrl}/responsable/question-history/action`,

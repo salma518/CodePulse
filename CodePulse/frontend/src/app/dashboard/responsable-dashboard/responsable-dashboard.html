@@ -1,115 +1,114 @@
-<div class="dashboard-page">
+<div class="charts-section">
 
-  <div class="page-header">
-
+  <div class="section-title">
     <div>
-      <h1>Dashboard</h1>
+      <h2>Analyse du dashboard</h2>
 
       <p>
-        Vue générale de la plateforme CodePulse
+        Visualisation des principales données de la plateforme
       </p>
     </div>
+  </div>
 
-    <button
-      type="button"
-      class="refresh-button"
-      [disabled]="loading"
-      (click)="loadDashboard()"
-    >
-      ↻ Actualiser
-    </button>
+
+  <div class="charts-grid">
+
+    <!-- =============================== -->
+    <!-- UTILISATEURS -->
+    <!-- =============================== -->
+
+    <article class="chart-card">
+
+      <div class="chart-header">
+
+        <div>
+          <h3>Répartition des utilisateurs</h3>
+
+          <p>
+            Distribution des différents profils
+          </p>
+        </div>
+
+      </div>
+
+      <div class="chart-container">
+
+        <canvas
+          baseChart
+          [data]="userChartData"
+          [options]="userChartOptions"
+          type="doughnut">
+        </canvas>
+
+      </div>
+
+    </article>
+
+
+    <!-- =============================== -->
+    <!-- RESSOURCES -->
+    <!-- =============================== -->
+
+    <article class="chart-card large-chart">
+
+      <div class="chart-header">
+
+        <div>
+          <h3>Ressources de la plateforme</h3>
+
+          <p>
+            Nombre de ressources disponibles
+          </p>
+        </div>
+
+      </div>
+
+      <div class="chart-container">
+
+        <canvas
+          baseChart
+          [data]="resourceChartData"
+          [options]="resourceChartOptions"
+          type="bar">
+        </canvas>
+
+      </div>
+
+    </article>
+
 
   </div>
 
-  @if (loading) {
 
-    <div class="state-card">
-      <div class="loader"></div>
+  <!-- =============================== -->
+  <!-- VUE GENERALE -->
+  <!-- =============================== -->
 
-      <span>
-        Chargement du dashboard...
-      </span>
-    </div>
+  <article class="chart-card overview-card">
 
-  }
+    <div class="chart-header">
 
-  @if (error && !loading) {
+      <div>
+        <h3>Vue générale</h3>
 
-    <div class="error-card">
-
-      <strong>Erreur</strong>
-
-      <span>
-        {{ error }}
-      </span>
-
-      <button
-        type="button"
-        (click)="loadDashboard()"
-      >
-        Réessayer
-      </button>
+        <p>
+          Comparaison des principaux indicateurs
+        </p>
+      </div>
 
     </div>
 
-  }
+    <div class="overview-chart-container">
 
-  @if (dashboard && !loading && !error) {
-
-    <div class="stats-grid">
-
-      <article class="stat-card blue">
-        <span class="stat-label">Utilisateurs</span>
-        <strong>{{ dashboard.totalUtilisateurs }}</strong>
-      </article>
-
-      <article class="stat-card green">
-        <span class="stat-label">Candidats</span>
-        <strong>{{ dashboard.totalCandidats }}</strong>
-      </article>
-
-      <article class="stat-card purple">
-        <span class="stat-label">Managers RH</span>
-        <strong>{{ dashboard.totalManagers }}</strong>
-      </article>
-
-      <article class="stat-card orange">
-        <span class="stat-label">Admin Feedback</span>
-        <strong>{{ dashboard.totalAdminFeedback }}</strong>
-      </article>
-
-      <article class="stat-card red">
-        <span class="stat-label">Admin Challenge</span>
-        <strong>{{ dashboard.totalAdminChallenge }}</strong>
-      </article>
-
-      <article class="stat-card teal">
-        <span class="stat-label">Feedbacks</span>
-        <strong>{{ dashboard.totalFeedbacks }}</strong>
-      </article>
-
-      <article class="stat-card blue">
-        <span class="stat-label">Challenges</span>
-        <strong>{{ dashboard.totalChallenges }}</strong>
-      </article>
-
-      <article class="stat-card purple">
-        <span class="stat-label">Questions actives</span>
-        <strong>{{ dashboard.totalQuestions }}</strong>
-      </article>
-
-      <article class="stat-card orange">
-        <span class="stat-label">Questions archivées</span>
-        <strong>{{ dashboard.totalQuestionsArchivees }}</strong>
-      </article>
-
-      <article class="stat-card green">
-        <span class="stat-label">Historique questions</span>
-        <strong>{{ dashboard.totalHistoriqueQuestions }}</strong>
-      </article>
+      <canvas
+        baseChart
+        [data]="overviewChartData"
+        [options]="overviewChartOptions"
+        type="bar">
+      </canvas>
 
     </div>
 
-  }
+  </article>
 
 </div>

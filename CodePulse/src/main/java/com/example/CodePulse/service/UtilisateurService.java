@@ -44,7 +44,8 @@ public class UtilisateurService {
             int page,
             int size,
             String search,
-            Role role
+            Role role,
+            Boolean actif
     ){
 
         if(search==null){
@@ -67,7 +68,7 @@ public class UtilisateurService {
 
         return utilisateurRepository
 
-                .search(search,role,pageable)
+                .search(search,role,actif,pageable)
 
                 .map(this::toDto);
 

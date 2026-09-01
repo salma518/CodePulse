@@ -23,13 +23,29 @@ public class QuestionHistoryController {
     @PreAuthorize("hasRole('RESPONSABLE')")
     public ResponseEntity<Page<QuestionHistoryDto>> findAll(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String search
     ) {
 
+        if (search != null && !search.trim().isEmpty()) {
+
+            return ResponseEntity.ok(
+                    questionHistoryService.search(
+                            search,
+                            page - 1,
+                            size
+                    )
+            );
+        }
+
         return ResponseEntity.ok(
-                questionHistoryService.findAll(page - 1, size)
+                questionHistoryService.findAll(
+                        page - 1,
+                        size
+                )
         );
     }
+
 
     /**
      * Historique filtré par action
@@ -39,8 +55,21 @@ public class QuestionHistoryController {
     public ResponseEntity<Page<QuestionHistoryDto>> findByAction(
             @RequestParam QuestionAction action,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String search
     ) {
+
+        if (search != null && !search.trim().isEmpty()) {
+
+            return ResponseEntity.ok(
+                    questionHistoryService.searchByAction(
+                            search,
+                            action,
+                            page - 1,
+                            size
+                    )
+            );
+        }
 
         return ResponseEntity.ok(
                 questionHistoryService.findByAction(

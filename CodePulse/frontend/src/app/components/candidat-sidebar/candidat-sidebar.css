@@ -3,129 +3,192 @@
 }
 
 .sidebar{
+
+  --accent:#0070ad;
+  --accent-dark:#005b8a;
+  --accent-bright:#17abda;
+  --accent-soft:#e8f4fb;
+
+  --danger:#ef4444;
+  --danger-dark:#dc2626;
+
+  --text:#111827;
+  --text-light:#6b7280;
+
+  --line:#eef1f6;
+
   position:fixed;
   top:0;
   left:0;
   width:260px;
   height:100vh;
   background:#ffffff;
-  border-right:1px solid #e5e7eb;
+  border-right:1px solid var(--line);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  box-shadow:2px 0 12px rgba(0,0,0,.05);
+  box-shadow:2px 0 16px rgba(15,23,42,.05);
   z-index:1000;
+  transition:width .25s ease;
 }
 
-/* Logo */
+/* ==========================================================
+LOGO
+========================================================== */
 
 .logo{
   display:flex;
   align-items:center;
   gap:15px;
-  padding:28px 22px;
-  border-bottom:1px solid #f1f1f1;
+  padding:26px 22px;
+  border-bottom:1px solid var(--line);
 }
 
 .logo i{
-  width:55px;
-  height:55px;
+  width:52px;
+  height:52px;
   display:flex;
   align-items:center;
   justify-content:center;
   border-radius:14px;
-  background:#2563eb;
+  background:linear-gradient(135deg, var(--accent), var(--accent-dark));
   color:#fff;
-  font-size:22px;
+  font-size:21px;
+  flex-shrink:0;
+  box-shadow:0 8px 18px rgba(0,112,173,.28);
 }
 
 .logo h2{
   margin:0;
-  font-size:22px;
+  font-size:20px;
   font-weight:700;
-  color:#111827;
+  color:var(--text);
+  letter-spacing:-.01em;
 }
 
 .logo span{
-  font-size:13px;
-  color:#6b7280;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.04em;
 }
 
-/* Menu */
+/* ==========================================================
+MENU
+========================================================== */
 
 .menu{
   display:flex;
   flex-direction:column;
-  gap:8px;
-  padding:25px 15px;
+  gap:4px;
+  padding:24px 15px;
+}
+
+.menu-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#9aa3b5;
+  padding:0 10px 10px;
 }
 
 .menu a{
+  position:relative;
   display:flex;
   align-items:center;
   gap:15px;
-  padding:14px 18px;
-  border-radius:12px;
+  padding:13px 16px;
+  border-radius:11px;
   color:#4b5563;
   text-decoration:none;
   font-weight:500;
-  transition:.25s;
+  font-size:14.5px;
+  transition:background .2s, color .2s;
 }
 
 .menu a i{
-  width:22px;
+  width:20px;
   text-align:center;
-  font-size:18px;
+  font-size:17px;
+  flex-shrink:0;
 }
 
 .menu a:hover{
-  background:#eff6ff;
-  color:#2563eb;
+  background:var(--accent-soft);
+  color:var(--accent);
 }
 
 .menu a.active{
-  background:#2563eb;
-  color:#fff;
-  box-shadow:0 6px 18px rgba(37,99,235,.3);
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-weight:700;
 }
 
-/* Footer */
+.menu a.active::before{
+  content:'';
+  position:absolute;
+  left:-15px;
+  top:50%;
+  transform:translateY(-50%);
+  width:4px;
+  height:22px;
+  border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg, var(--accent), var(--accent-bright));
+}
+
+/* ==========================================================
+FOOTER
+========================================================== */
 
 .bottom{
-  padding:20px;
-  border-top:1px solid #f3f4f6;
+  padding:18px;
+  border-top:1px solid var(--line);
 }
 
 .logout-btn{
   width:100%;
-  border:none;
-  background:#ef4444;
-  color:#fff;
-  padding:14px;
-  border-radius:12px;
-  font-size:15px;
+  border:1.5px solid #fde2e2;
+  background:#fef2f2;
+  color:var(--danger-dark);
+  padding:13px;
+  border-radius:11px;
+  font-size:14.5px;
+  font-weight:600;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:10px;
-  transition:.25s;
+  transition:background .2s, color .2s, transform .2s, box-shadow .2s;
 }
 
 .logout-btn:hover{
-  background:#dc2626;
+  background:var(--danger);
+  border-color:var(--danger);
+  color:#fff;
   transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(239,68,68,.25);
 }
 
-/* Responsive */
+/* ==========================================================
+RESPONSIVE — mode réduit (icônes seules)
+========================================================== */
 
 @media(max-width:900px){
 
   .sidebar{
-    width:80px;
+    width:78px;
+  }
+
+  .logo{
+    justify-content:center;
+    padding:22px 10px;
   }
 
   .logo div,
+  .menu-label,
   .menu a span,
   .logout-btn span{
     display:none;
@@ -133,6 +196,11 @@
 
   .menu a{
     justify-content:center;
+    padding:13px;
+  }
+
+  .menu a.active::before{
+    left:0;
   }
 
 }

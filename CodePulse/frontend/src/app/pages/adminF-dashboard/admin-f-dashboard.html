@@ -3,6 +3,7 @@
   @if (loading) {
 
     <div class="loading">
+      <i class="fa-solid fa-spinner fa-spin"></i>
       Chargement du dashboard...
     </div>
 
@@ -15,11 +16,14 @@
 
       <div class="page-title">
 
-        <h2>Dashboard Feedback</h2>
+        <div class="title-icon">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
 
-        <p>
-          Vue d'ensemble des statistiques des feedbacks
-        </p>
+        <div>
+          <h2>Dashboard Feedback</h2>
+          <p>Vue d'ensemble des statistiques des feedbacks</p>
+        </div>
 
       </div>
 
@@ -27,77 +31,59 @@
         <!-- KPI -->
         <!-- ========================= -->
 
+      <div class="section-label">Aperçu général</div>
+
       <div class="kpi-grid">
 
         <div class="kpi-card blue">
 
-          <div class="icon">
-            <i class="fa-solid fa-comments"></i>
+          <div class="kpi-top">
+            <div class="icon">
+              <i class="fa-solid fa-comments"></i>
+            </div>
           </div>
 
-          <div class="content">
-
-            <h3>{{ dashboard.totalFeedbacks }}</h3>
-
-            <span>Total Feedbacks</span>
-
-          </div>
+          <h3>{{ dashboard.totalFeedbacks }}</h3>
+          <span>Total Feedbacks</span>
 
         </div>
 
         <div class="kpi-card green">
 
-          <div class="icon">
-            <i class="fa-solid fa-paper-plane"></i>
+          <div class="kpi-top">
+            <div class="icon">
+              <i class="fa-solid fa-paper-plane"></i>
+            </div>
           </div>
 
-          <div class="content">
-
-            <h3>{{ dashboard.nbSoumis }}</h3>
-
-            <span>Feedbacks soumis</span>
-
-          </div>
+          <h3>{{ dashboard.nbSoumis }}</h3>
+          <span>Feedbacks soumis</span>
 
         </div>
 
         <div class="kpi-card orange">
 
-          <div class="icon">
-            <i class="fa-solid fa-star"></i>
+          <div class="kpi-top">
+            <div class="icon">
+              <i class="fa-solid fa-star"></i>
+            </div>
           </div>
 
-          <div class="content">
-
-            <h3>
-
-              {{ dashboard.moyenneNotes | number:'1.1-1' }}
-
-            </h3>
-
-            <span>Note moyenne</span>
-
-          </div>
+          <h3>{{ dashboard.moyenneNotes | number:'1.1-1' }} <small>/ 10</small></h3>
+          <span>Note moyenne</span>
 
         </div>
 
         <div class="kpi-card purple">
 
-          <div class="icon">
-            <i class="fa-solid fa-chart-line"></i>
+          <div class="kpi-top">
+            <div class="icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
           </div>
 
-          <div class="content">
-
-            <h3>
-
-              {{ dashboard.tauxReponse | number:'1.0-0' }}%
-
-            </h3>
-
-            <span>Taux de réponse</span>
-
-          </div>
+          <h3>{{ dashboard.tauxReponse | number:'1.0-0' }}%</h3>
+          <span>Taux de réponse</span>
 
         </div>
 
@@ -107,27 +93,33 @@
         <!-- Graphiques -->
         <!-- ========================= -->
 
+      <div class="section-label">Analyse</div>
+
       <div class="chart-grid">
 
+        <div class="chart-card">
 
-      <div class="chart-card">
+          <div class="card-header">
+            <h3>Répartition des feedbacks</h3>
+            <p>Statut de l'ensemble des feedbacks reçus</p>
+          </div>
 
-        <h3>Répartition des feedbacks</h3>
+          <canvas
+            baseChart
+            [data]="pieChartData"
+            [type]="pieChartType"
+            [options]="pieChartOptions">
+          </canvas>
 
-        <canvas
-          baseChart
-          [data]="pieChartData"
-          [type]="pieChartType"
-          [options]="pieChartOptions">
-        </canvas>
-
-      </div>
+        </div>
 
       </div>
 
       <!-- ========================= -->
         <!-- Derniers feedbacks -->
         <!-- ========================= -->
+
+      <div class="section-label">Activité récente</div>
 
       <div class="table-card">
 
@@ -139,115 +131,104 @@
           </div>
 
           <span class="table-count">
-      {{ dashboard.derniersFeedbacks.length }} feedback(s)
-    </span>
+            {{ dashboard.derniersFeedbacks.length }} feedback(s)
+          </span>
 
         </div>
 
-        <div class="table-responsive">
+        @if(dashboard.derniersFeedbacks.length === 0){
 
-          <table>
+          <div class="table-empty">
+            <i class="fa-regular fa-folder-open"></i>
+            <p>Aucun feedback enregistré pour le moment.</p>
+          </div>
 
-            <thead>
+        } @else {
 
-            <tr>
+          <div class="table-responsive">
 
-              <th>Candidat</th>
-              <th>Challenge</th>
-              <th>Note</th>
-              <th>Statut</th>
+            <table>
 
-            </tr>
+              <thead>
 
-            </thead>
+              <tr>
+                <th>Candidat</th>
+                <th>Challenge</th>
+                <th>Note</th>
+                <th>Statut</th>
+              </tr>
 
-            <tbody>
+              </thead>
 
-              @for (feedback of dashboard.derniersFeedbacks; track feedback.id) {
+              <tbody>
 
-                <tr>
+                @for (feedback of dashboard.derniersFeedbacks; track feedback.id) {
 
-                  <td>
+                  <tr>
 
-                    <div class="user-cell">
+                    <td>
 
-                      <div class="avatar">
+                      <div class="user-cell">
 
-                        {{ feedback.candidat.charAt(0) }}
+                        <div class="avatar">
+                          {{ feedback.candidat.charAt(0) }}
+                        </div>
+
+                        <span>{{ feedback.candidat }}</span>
 
                       </div>
 
-                      <span>
+                    </td>
 
-                {{ feedback.candidat }}
+                    <td>
+                      {{ feedback.challenge }}
+                    </td>
 
-              </span>
-
-                    </div>
-
-                  </td>
-
-                  <td>
-
-                    {{ feedback.challenge }}
-
-                  </td>
-
-                  <td>
-
-            <span class="note">
-
-              ⭐ {{ feedback.noteGlobale }}
-
-            </span>
-
-                  </td>
-
-                  <td>
-
-                    @if (feedback.statut === 'SOUMIS') {
-
-                      <span class="badge active">
-
-                        <i class="fa-solid fa-circle-check"></i>
-
-                        Soumis
-
+                    <td>
+                      <span class="note">
+                        <i class="fa-solid fa-star"></i>
+                        {{ feedback.noteGlobale }}
                       </span>
+                    </td>
 
-                    } @else if (feedback.statut === 'EN_COURS'){
-                      <span class="badge archive">
+                    <td>
 
-                        <i class="fa-solid fa-pen"></i>
+                      @if (feedback.statut === 'SOUMIS') {
 
-                        Brouillon
+                        <span class="badge active">
+                          <i class="fa-solid fa-circle-check"></i>
+                          Soumis
+                        </span>
 
-                      </span>
+                      } @else if (feedback.statut === 'EN_COURS'){
 
-                    }
-                    @else {
+                        <span class="badge archive">
+                          <i class="fa-solid fa-pen"></i>
+                          Brouillon
+                        </span>
 
-                      <span class="badge nonSoumis">
+                      } @else {
 
-                        <i class="fa-solid fa-stop-circle"></i>
+                        <span class="badge nonSoumis">
+                          <i class="fa-solid fa-stop-circle"></i>
+                          Non Soumis
+                        </span>
 
-                        Non Soumis
+                      }
 
-                      </span>
+                    </td>
 
-                    }
+                  </tr>
 
-                  </td>
+                }
 
-                </tr>
+              </tbody>
 
-              }
+            </table>
 
-            </tbody>
+          </div>
 
-          </table>
-
-        </div>
+        }
 
       </div>
 

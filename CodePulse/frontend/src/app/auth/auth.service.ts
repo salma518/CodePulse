@@ -55,4 +55,13 @@ export class AuthService {
       }
     );
   }
+
+  getActivationInfo(token: string) {
+    return this.http.get<{ email: string }>(
+      `${this.api}/activation-info`,
+      {
+        params: { token }
+      }
+    );
+  }
 }

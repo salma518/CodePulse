@@ -70,7 +70,7 @@
 
 .primary-button {
   border: 0;
-  background: #2563eb;
+  background: #0070ad;
   color: white;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .search-box:focus-within {
-  border-color: #2563eb;
+  border-color: #0070ad;
 
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, .08);
@@ -187,7 +187,7 @@
 }
 
 .filters select:focus {
-  border-color: #2563eb;
+  border-color: #0070ad;
 
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, .08);
@@ -330,7 +330,7 @@
 
   border: 3px solid #dbeafe;
 
-  border-top-color: #2563eb;
+  border-top-color: #0070ad;
 
   border-radius: 50%;
 
@@ -544,7 +544,7 @@ td strong {
 }
 
 .performance {
-  color: #2563eb;
+  color: #0070ad;
   font-weight: 700;
 }
 
@@ -583,7 +583,7 @@ td strong {
 }
 
 .actions button.edit {
-  color: #2563eb;
+  color: #0070ad;
 }
 
 .actions button.activate {
@@ -692,11 +692,11 @@ td strong {
 }
 
 .pagination button.active {
-  background: #2563eb;
+  background: #0070ad;
 
   color: white;
 
-  border-color: #2563eb;
+  border-color: #0070ad;
 }
 
 .pagination button:disabled {
@@ -875,7 +875,7 @@ form {
 
 .form-grid input:focus,
 .form-grid select:focus {
-  border-color: #2563eb;
+  border-color: #0070ad;
 
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, .1);
@@ -952,7 +952,7 @@ form {
 .modal-actions .save {
   border: 0;
 
-  background: #2563eb;
+  background: #0070ad;
 
   color: white;
 }

@@ -1,212 +1,302 @@
 .notifications-page{
 
-  padding:30px;
+  --accent:#0070ad;
+  --accent-dark:#005b8a;
+  --accent-soft:#e8f4fb;
 
+  --success:#16a34a;
+  --success-soft:#dcfce7;
+
+  --neutral:#e2e8f0;
+
+  --text:#0f172a;
+  --text-light:#64748b;
+
+  --line:#e6ebf2;
+
+  max-width:900px;
+  margin:0 auto;
+  padding:30px 20px 50px;
+  color:var(--text);
 }
 
+/* ==========================================================
+HEADER
+========================================================== */
+
 .page-header{
-
-  margin-bottom:30px;
-
+  margin-bottom:26px;
 }
 
 .page-header h1{
-
   margin:0;
-
-  font-size:30px;
-
-  color:#1e293b;
-
+  font-size:28px;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:-.01em;
 }
 
 .page-header p{
-
-  color:#64748b;
-
+  color:var(--text-light);
   margin-top:8px;
-
+  font-size:14.5px;
 }
 
+/* ==========================================================
+FILTRES
+========================================================== */
+
 .filters{
-
   display:flex;
-
-  gap:15px;
-
-  margin-bottom:25px;
-
+  gap:10px;
+  margin-bottom:24px;
 }
 
 .filters button{
-
-  padding:10px 22px;
-
-  border:none;
-
+  padding:10px 20px;
+  border:1.5px solid transparent;
   border-radius:30px;
-
-  background:#e2e8f0;
-
+  background:var(--neutral);
+  color:var(--text-light);
   cursor:pointer;
-
-  transition:.3s;
-
+  transition:background .2s, color .2s, border-color .2s;
   font-weight:600;
+  font-size:13.5px;
+}
 
+.filters button:hover{
+  background:#d7dfea;
 }
 
 .filters button.active{
-
-  background:#2563eb;
-
-  color:white;
-
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-color:var(--accent);
 }
 
+/* ==========================================================
+LISTE
+========================================================== */
+
 .notification-list{
-
   display:flex;
-
   flex-direction:column;
-
-  gap:18px;
-
+  gap:14px;
 }
 
 .notification-card{
-
   display:flex;
-
   align-items:center;
-
-  justify-content:space-between;
-
+  gap:18px;
   background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px 22px;
+  box-shadow:0 6px 16px rgba(15,23,42,.05);
+  border-left:4px solid transparent;
+  transition:transform .2s, box-shadow .2s;
+}
 
-  border-radius:15px;
-
-  padding:20px;
-
-  box-shadow:0 5px 15px rgba(0,0,0,.05);
-
-  border-left:5px solid transparent;
-
+.notification-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(15,23,42,.08);
 }
 
 .notification-card.unread{
-
-  border-left:5px solid #2563eb;
-
+  border-left:4px solid var(--accent);
+  background:linear-gradient(90deg, var(--accent-soft) 0%, white 12%);
 }
+
+/* ===========================
+   ICONE
+=========================== */
 
 .icon{
-
-  width:60px;
-
-  height:60px;
-
+  width:54px;
+  height:54px;
   border-radius:50%;
-
-  background:#eff6ff;
-
-  color:#2563eb;
-
+  background:var(--accent-soft);
+  color:var(--accent);
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
-  font-size:24px;
-
+  font-size:21px;
+  flex-shrink:0;
 }
 
+/* ===========================
+   CONTENU
+=========================== */
+
 .content{
-
   flex:1;
+  min-width:0;
+}
 
-  margin-left:20px;
-
+.content-top{
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
 
 .content h3{
-
   margin:0;
+  color:var(--text);
+  font-size:16px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 
-  color:#1e293b;
-
+.unread-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  flex-shrink:0;
 }
 
 .content p{
-
-  margin:8px 0;
-
+  margin:6px 0;
   color:#475569;
-
+  font-size:14px;
+  line-height:1.6;
 }
 
-.content span{
-
+.content .date{
+  display:flex;
+  align-items:center;
+  gap:6px;
   color:#94a3b8;
-
-  font-size:13px;
-
+  font-size:12.5px;
 }
+
+.content .date i{
+  font-size:11px;
+}
+
+/* ===========================
+   ACTIONS
+=========================== */
 
 .actions{
-
   display:flex;
-
-  gap:12px;
-
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
 }
 
-.actions button{
-
-  border:none;
-
-  background:#22c55e;
-
-  color:white;
-
-  padding:10px 18px;
-
-  border-radius:8px;
-
-  cursor:pointer;
-
-}
-
+.actions button,
 .actions a{
-
-  background:#2563eb;
-
-  color:white;
-
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:none;
   text-decoration:none;
-
   padding:10px 18px;
-
-  border-radius:8px;
-
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13.5px;
+  white-space:nowrap;
+  transition:background .2s, transform .2s;
 }
+
+.actions .read{
+  background:var(--success-soft);
+  color:var(--success);
+}
+
+.actions .read:hover{
+  background:var(--success);
+  color:white;
+  transform:translateY(-1px);
+}
+
+.actions .open{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 8px 16px rgba(0,112,173,.24);
+}
+
+.actions .open:hover{
+  background:var(--accent-dark);
+  transform:translateY(-1px);
+}
+
+/* ==========================================================
+ETATS
+========================================================== */
 
 .loading,
 .empty{
-
   text-align:center;
+  padding:70px 20px;
+  color:var(--text-light);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+}
 
-  padding:70px;
-
-  color:#64748b;
-
+.loading i{
+  color:var(--accent);
+  font-size:18px;
+  margin-right:8px;
 }
 
 .empty i{
+  font-size:52px;
+  margin-bottom:18px;
+  color:#c2cbdb;
+  display:block;
+}
 
-  font-size:55px;
+.empty h3{
+  color:var(--text);
+  font-size:17px;
+  font-weight:700;
+  margin-bottom:6px;
+}
 
-  margin-bottom:20px;
+.empty p{
+  font-size:14px;
+}
+
+/* ==========================================================
+RESPONSIVE
+========================================================== */
+
+@media(max-width:700px){
+
+  .notifications-page{
+    padding:20px 14px 40px;
+  }
+
+  .filters{
+    overflow-x:auto;
+  }
+
+  .notification-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .icon{
+    width:44px;
+    height:44px;
+    font-size:18px;
+  }
+
+  .actions{
+    width:100%;
+    flex-direction:column;
+  }
+
+  .actions button,
+  .actions a{
+    width:100%;
+    justify-content:center;
+  }
 
 }

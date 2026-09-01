@@ -1,185 +1,404 @@
+/* ==========================================================
+   DETAIL FEEDBACK — DESIGN SYSTEM
+   Tokens alignés avec les pages "Feedback Form" et
+   "Mes Feedbacks" pour une identité visuelle cohérente.
+========================================================== */
+
 .detail-page{
 
+  --accent:#0070ad;
+  --accent-dark:#005b8a;
+  --accent-soft:#e8f4fb;
+
+  --success:#16a34a;
+  --success-soft:#dcfce7;
+
+  --warning:#d97706;
+  --warning-soft:#fef3c7;
+
+  --neutral:#64748b;
+  --neutral-soft:#e2e8f0;
+
+  --text:#0f172a;
+  --text-light:#64748b;
+
+  --paper:#f4f7fb;
+  --card-bg:#ffffff;
+  --line:#e6ebf2;
+
+  --radius-lg:18px;
+  --radius-md:12px;
+  --radius-sm:9px;
+
+  --shadow-sm:0 8px 20px rgba(15,23,42,.06);
+  --shadow-md:0 12px 28px -10px rgba(15,23,42,.12);
+
   display:flex;
-
   flex-direction:column;
-
-  gap:30px;
-
+  gap:22px;
+  max-width:900px;
+  margin:0 auto;
+  padding:4px 4px 40px;
+  color:var(--text);
 }
+
+/* ==========================================================
+LOADING
+========================================================== */
 
 .loading{
-
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
   height:250px;
-
-  font-size:20px;
-
-  color:#64748b;
-
+  font-size:16px;
+  color:var(--text-light);
   gap:12px;
-
+  background:var(--card-bg);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
 }
 
-.header{
+.loading i{
+  color:var(--accent);
+  font-size:18px;
+}
 
-  background:white;
+/* ==========================================================
+FIL D'ARIANE
+========================================================== */
 
-  border-radius:16px;
-
-  padding:25px 35px;
-
-  display:flex;
-
-  justify-content:space-between;
-
+.breadcrumb{
+  display:inline-flex;
   align-items:center;
+  gap:8px;
+  color:var(--text-light);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  width:fit-content;
+  transition:color .2s, gap .2s;
+}
 
-  box-shadow:0 8px 20px rgba(0,0,0,.05);
+.breadcrumb:hover{
+  color:var(--accent);
+  gap:11px;
+}
 
+.breadcrumb i{
+  font-size:12px;
+}
+
+/* ==========================================================
+HEADER
+========================================================== */
+
+.header{
+  background:var(--card-bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:28px 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
 }
 
 .header h1{
-
   margin:0;
-
-  color:#1e293b;
-
+  color:var(--text);
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:-.01em;
 }
 
 .header p{
-
   margin-top:8px;
-
-  color:#64748b;
-
+  color:var(--text-light);
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
+
+.header p i{
+  font-size:12.5px;
+}
+
+/* ===========================
+   BADGE STATUT
+=========================== */
 
 .status{
-
-  background:#dcfce7;
-
-  color:#16a34a;
-
-  padding:10px 20px;
-
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 18px;
   border-radius:30px;
-
-  font-weight:bold;
-
+  font-weight:700;
+  font-size:13.5px;
+  white-space:nowrap;
 }
+
+.status i{
+  font-size:7px;
+}
+
+.status.success{
+  background:var(--success-soft);
+  color:var(--success);
+}
+
+.status.warning{
+  background:var(--warning-soft);
+  color:var(--warning);
+}
+
+.status.secondary{
+  background:var(--neutral-soft);
+  color:var(--neutral);
+}
+
+/* ==========================================================
+CARD
+========================================================== */
 
 .card{
-
-  background:white;
-
-  border-radius:16px;
-
-  padding:30px;
-
-  box-shadow:0 8px 20px rgba(0,0,0,.05);
-
+  background:var(--card-bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:30px 32px;
+  box-shadow:var(--shadow-sm);
 }
 
-.card h2{
-
-  margin-bottom:25px;
-
-  color:#1e293b;
-
+.card-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:24px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
 }
+
+.card-title i{
+  color:var(--accent);
+  font-size:16px;
+}
+
+.card-title h2{
+  margin:0;
+  color:var(--text);
+  font-size:17px;
+  font-weight:700;
+}
+
+/* ===========================
+   ROW
+=========================== */
 
 .row{
+  margin-bottom:22px;
+}
 
-  margin-bottom:20px;
-
+.row:last-child{
+  margin-bottom:0;
 }
 
 .row label{
-
-  display:block;
-
-  color:#64748b;
-
-  margin-bottom:8px;
-
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--text-light);
+  margin-bottom:10px;
   font-weight:600;
+  font-size:13.5px;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
 
+.row label i{
+  color:var(--accent);
+  font-size:12px;
 }
 
 .row span{
-
-  font-size:18px;
-
-  color:#1e293b;
-
+  font-size:16.5px;
+  color:var(--text);
+  font-weight:600;
 }
 
 .row p{
-
   line-height:1.8;
-
   color:#334155;
-
+  font-size:15px;
 }
 
+.row p.muted{
+  color:var(--text-light);
+  font-style:italic;
+}
+
+/* ===========================
+   SCORE / NOTE GLOBALE
+=========================== */
+
+.score{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.score-bar{
+  flex:1;
+  height:10px;
+  border-radius:30px;
+  background:var(--neutral-soft);
+  overflow:hidden;
+}
+
+.score-value{
+  height:100%;
+  border-radius:30px;
+  background:linear-gradient(90deg, var(--accent), #17abda);
+  transition:width .4s cubic-bezier(.16,1,.3,1);
+}
+
+.score-text{
+  font-family:ui-monospace,monospace;
+  font-weight:700;
+  color:var(--accent);
+  font-size:15px;
+  white-space:nowrap;
+}
+
+/* ==========================================================
+QUESTION / REPONSE
+========================================================== */
+
 .question{
+  border-left:4px solid var(--accent);
+  background:var(--paper);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:18px 22px;
+  margin-bottom:16px;
+}
 
-  border-left:5px solid #2563eb;
+.question:last-child{
+  margin-bottom:0;
+}
 
-  padding-left:20px;
-
-  margin-bottom:25px;
-
+.question-number{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:6px;
 }
 
 .question h3{
-
-  margin-bottom:10px;
-
-  color:#2563eb;
-
+  margin-bottom:8px;
+  color:var(--text);
+  font-size:15.5px;
+  font-weight:600;
 }
 
 .question p{
-
   color:#334155;
-
   line-height:1.7;
-
+  font-size:14.5px;
 }
 
+/* ===========================
+   EMPTY STATE (réponses)
+=========================== */
+
+.empty{
+  text-align:center;
+  padding:40px 20px;
+}
+
+.empty i{
+  font-size:38px;
+  color:#c2cbdb;
+  margin-bottom:14px;
+  display:block;
+}
+
+.empty p{
+  color:var(--text-light);
+  font-size:14.5px;
+}
+
+/* ==========================================================
+FOOTER
+========================================================== */
+
 .footer{
-
   display:flex;
-
   justify-content:flex-end;
-
 }
 
 .back{
-
-  background:#2563eb;
-
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--accent);
   color:white;
-
   text-decoration:none;
-
-  padding:12px 25px;
-
-  border-radius:10px;
-
-  transition:.3s;
-
+  padding:13px 26px;
+  border-radius:var(--radius-sm);
+  font-weight:600;
+  font-size:14.5px;
+  box-shadow:0 8px 18px rgba(0,112,173,.24);
+  transition:background .2s, transform .2s, box-shadow .2s;
 }
 
 .back:hover{
+  background:var(--accent-dark);
+  transform:translateY(-1px);
+}
 
-  background:#1d4ed8;
+/* ==========================================================
+RESPONSIVE
+========================================================== */
+
+@media(max-width:650px){
+
+  .header{
+    padding:22px 22px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .card{
+    padding:22px 20px;
+  }
+
+  .header h1{
+    font-size:20px;
+  }
+
+  .score{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .score-bar{
+    width:100%;
+  }
+
+  .footer{
+    justify-content:stretch;
+  }
+
+  .back{
+    width:100%;
+    justify-content:center;
+  }
 
 }

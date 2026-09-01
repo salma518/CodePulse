@@ -43,7 +43,7 @@
   border-radius: 14px;
 
   background: #e8efff;
-  color: #2563eb;
+  color: #0070ad;
 
   font-size: 23px;
 }
@@ -79,7 +79,7 @@
   border: none;
   border-radius: 10px;
 
-  background: #2563eb;
+  background: #0070ad;
   color: white;
 
   font-size: 14px;
@@ -152,7 +152,7 @@
 
 .search-box:focus-within,
 .filter-box:focus-within {
-  border-color: #2563eb;
+  border-color: #0070ad;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
 }
 
@@ -333,7 +333,7 @@
 
 .required-badge.yes {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0070ad;
 }
 
 .required-badge.no {
@@ -419,7 +419,7 @@
 
 .action-btn.view {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0070ad;
 }
 
 .action-btn.view:hover {
@@ -486,7 +486,7 @@
   border-radius: 50%;
 
   background: #eff6ff;
-  color: #2563eb;
+  color: #0070ad;
 
   font-size: 22px;
 }
@@ -575,7 +575,7 @@
 
 .page-buttons button:hover:not(:disabled) {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0070ad;
   border-color: #bfdbfe;
 }
 
@@ -658,7 +658,7 @@
 
   margin-bottom: 5px;
 
-  color: #2563eb;
+  color: #0070ad;
 
   font-size: 11px;
   font-weight: 700;
@@ -751,7 +751,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #2563eb;
+  border-color: #0070ad;
 
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, .08);
@@ -791,7 +791,7 @@
   width: 18px;
   height: 18px;
 
-  accent-color: #2563eb;
+  accent-color: #0070ad;
 
   cursor: pointer;
 }
@@ -859,7 +859,7 @@
 }
 
 .btn-save {
-  background: #2563eb;
+  background: #0070ad;
   color: white;
 }
 
@@ -1002,7 +1002,7 @@
 }
 
 .answer {
-  color: #2563eb;
+  color: #0070ad;
 
   font-size: 14px;
 }
@@ -1062,7 +1062,7 @@
   margin: auto;
 
   border: 3px solid #e2e8f0;
-  border-top-color: #2563eb;
+  border-top-color: #0070ad;
 
   border-radius: 50%;
 

@@ -8,6 +8,7 @@
     </h2>
 
     <p>
+      <i class="fa-regular fa-calendar"></i>
       {{ today | date:'EEEE dd MMMM yyyy' }}
     </p>
 
@@ -20,32 +21,35 @@
       <button
         type="button"
         class="notification"
+        [class.active]="showNotifications"
         (click)="toggleNotifications()">
 
         <i class="fa-solid fa-bell"></i>
 
         @if(notificationCount > 0){
-
           <span class="badge">
-            {{ notificationCount }}
+            {{ notificationCount > 9 ? '9+' : notificationCount }}
           </span>
-
         }
 
       </button>
 
       @if(showNotifications){
-
         <app-notification-dropdown></app-notification-dropdown>
-
       }
 
     </div>
 
-    <div class="avatar"
-         routerLink="/candidat/profile"
-         routerLinkActive="active">
+    <div class="divider"></div>
+
+    <div
+      class="avatar"
+      routerLink="/candidat/profile"
+      routerLinkActive="active"
+      title="Mon profil">
+
       {{ prenom.charAt(0) }}{{ nom.charAt(0) }}
+
     </div>
 
   </div>

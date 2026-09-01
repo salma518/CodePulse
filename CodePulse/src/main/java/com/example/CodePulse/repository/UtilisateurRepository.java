@@ -106,6 +106,10 @@ SELECT u
 FROM Utilisateur u
 WHERE
 u.archived = false
+AND (
+    :actif IS NULL 
+    OR u.actif = :actif
+)
 AND
 (
     LOWER(u.nom) LIKE LOWER(CONCAT('%', :search, '%'))
@@ -121,6 +125,7 @@ AND
     Page<Utilisateur> search(
             @Param("search") String search,
             @Param("role") Role role,
+            @Param("actif") Boolean actif,
             Pageable pageable
     );
 

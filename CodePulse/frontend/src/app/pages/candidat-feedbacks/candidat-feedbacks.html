@@ -1,30 +1,52 @@
 <div class="feedback-page">
 
-  <!-- Titre -->
+  <!-- ================= HEADER ================= -->
 
   <div class="page-header">
 
-    <h1>Mes Feedbacks</h1>
+    <div class="page-header-text">
 
-    <p>
-      Consultez vos questionnaires et complétez ceux qui sont en attente.
-    </p>
+      <span class="eyebrow">Espace candidat</span>
 
-  </div>
+      <h1>Mes Feedbacks</h1>
 
-  <div class="search-box">
+      <p>
+        Consultez vos questionnaires et complétez ceux qui sont en attente.
+      </p>
 
-    <i class="fa-solid fa-magnifying-glass"></i>
-
-    <input
-      type="text"
-      placeholder="Rechercher un feedback..."
-      [(ngModel)]="search"
-      (input)="loadFeedbacks()">
+    </div>
 
   </div>
 
-  <!-- Loading -->
+  <!-- ================= TOOLBAR ================= -->
+
+  <div class="toolbar">
+
+    <div class="search-box">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="text"
+        placeholder="Rechercher un feedback..."
+        [(ngModel)]="search"
+        (input)="loadFeedbacks()">
+
+      @if(search){
+        <button
+          class="clear-btn"
+          type="button"
+          (click)="search=''; loadFeedbacks()"
+          aria-label="Effacer la recherche">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      }
+
+    </div>
+
+  </div>
+
+  <!-- ================= LOADING ================= -->
 
   @if(loading){
 
@@ -32,31 +54,32 @@
 
       <i class="fa-solid fa-spinner fa-spin"></i>
 
-      Chargement...
+      Chargement des feedbacks...
 
     </div>
 
   } @else {
 
-    <!-- Statistiques -->
+    <!-- ================= STATISTIQUES ================= -->
 
-    <div
-      class="stat-card"
-      [class.active]="selectedFilter==='ALL'"
-      (click)="filter('ALL')">
+    <div class="stats">
 
-      <i class="fa-solid fa-layer-group"></i>
+      <div
+        class="stat-card total"
+        [class.active]="selectedFilter==='ALL'"
+        (click)="filter('ALL')">
 
-      <div>
+        <i class="fa-solid fa-layer-group"></i>
 
-        <h2>{{totalElements}}</h2>
+        <div class="stat-info">
 
-        <span>Tous</span>
+          <h2>{{totalElements}}</h2>
+
+          <span>Tous</span>
+
+        </div>
 
       </div>
-
-    </div>
-    <div class="stats">
 
       <div
         class="stat-card submitted"
@@ -65,7 +88,7 @@
 
         <i class="fa-solid fa-circle-check"></i>
 
-        <div>
+        <div class="stat-info">
 
           <h2>{{submitted}}</h2>
 
@@ -82,7 +105,7 @@
 
         <i class="fa-solid fa-pen"></i>
 
-        <div>
+        <div class="stat-info">
 
           <h2>{{draft}}</h2>
 
@@ -99,7 +122,7 @@
 
         <i class="fa-regular fa-clock"></i>
 
-        <div>
+        <div class="stat-info">
 
           <h2>{{pending}}</h2>
 
@@ -110,149 +133,172 @@
       </div>
 
     </div>
-    <!-- Liste -->
 
-    <div class="feedback-list">
+    <!-- ================= LISTE ================= -->
 
-      @if(totalElements === 0){
+    <div class="list-section">
 
-        <div class="empty">
+      <div class="list-header">
 
-          <i class="fa-regular fa-folder-open"></i>
+        <h2>Questionnaires</h2>
 
-          <h3>Aucun feedback</h3>
+        <span class="result-count">
+          {{totalElements}} résultat{{totalElements > 1 ? 's' : ''}}
+        </span>
 
-          <p>
-            Vous n'avez encore reçu aucun questionnaire.
-          </p>
+      </div>
 
-        </div>
+      <div class="feedback-list">
 
-      } @else {
+        @if(totalElements === 0){
 
-        @for(feedback of feedbacks; track feedback.id){
+          <div class="empty">
 
-          <div class="feedback-card">
+            <i class="fa-regular fa-folder-open"></i>
 
-            <!-- Informations -->
+            <h3>Aucun feedback</h3>
 
-            <div class="feedback-info">
-
-              <h2>
-
-                {{feedback.challenge}}
-
-              </h2>
-
-              <p>
-
-                {{feedback.createdAt | date:'dd/MM/yyyy'}}
-
-              </p>
-
-            </div>
-
-            <!-- Statut -->
-
-            <div class="feedback-status">
-
-              @if(feedback.statut==='SOUMIS'){
-
-                <span class="badge success">
-
-                  Soumis
-
-                </span>
-
-              }
-
-              @if(feedback.statut==='EN_COURS'){
-
-                <span class="badge warning">
-
-                  En cours
-
-                </span>
-
-              }
-
-              @if(feedback.statut==='NON_SOUMIS'){
-
-                <span class="badge secondary">
-
-                  Non soumis
-
-                </span>
-
-              }
-
-            </div>
-
-            <!-- Action -->
-
-            <div class="feedback-action">
-
-              @if(feedback.statut==='SOUMIS'){
-
-                <a
-                  class="btn view"
-                  [routerLink]="['/candidat/feedback', feedback.id]">
-
-                  <i class="fa-solid fa-eye"></i>
-
-                  Voir
-
-                </a>
-
-              }
-
-              @if(feedback.statut==='EN_COURS'){
-
-                <a
-                  class="btn continue"
-                  [routerLink]="['/feedback', feedback.challengeId]">
-
-                  <i class="fa-solid fa-pen"></i>
-
-                  Continuer
-
-                </a>
-
-              }
-
-              @if(feedback.statut==='NON_SOUMIS'){
-
-                <a
-                  class="btn start"
-                  [routerLink]="['/feedback', feedback.challengeId]">
-
-                  <i class="fa-solid fa-play"></i>
-
-                  Commencer
-
-                </a>
-
-              }
-
-            </div>
+            <p>
+              Vous n'avez encore reçu aucun questionnaire.
+            </p>
 
           </div>
 
+        } @else {
+
+          @for(feedback of feedbacks; track feedback.id){
+
+            <div class="feedback-card">
+
+              <!-- Informations -->
+
+              <div class="feedback-info">
+
+                <h2>
+
+                  {{feedback.challenge}}
+
+                </h2>
+
+                <p>
+
+                  <i class="fa-regular fa-calendar"></i>
+
+                  {{feedback.createdAt | date:'dd/MM/yyyy'}}
+
+                </p>
+
+              </div>
+
+              <!-- Statut -->
+
+              <div class="feedback-status">
+
+                @if(feedback.statut==='SOUMIS'){
+
+                  <span class="badge success">
+
+                    <i class="fa-solid fa-circle"></i>
+
+                    Soumis
+
+                  </span>
+
+                }
+
+                @if(feedback.statut==='EN_COURS'){
+
+                  <span class="badge warning">
+
+                    <i class="fa-solid fa-circle"></i>
+
+                    En cours
+
+                  </span>
+
+                }
+
+                @if(feedback.statut==='NON_SOUMIS'){
+
+                  <span class="badge secondary">
+
+                    <i class="fa-solid fa-circle"></i>
+
+                    Non soumis
+
+                  </span>
+
+                }
+
+              </div>
+
+              <!-- Action -->
+
+              <div class="feedback-action">
+
+                @if(feedback.statut==='SOUMIS'){
+
+                  <a
+                    class="btn view"
+                    [routerLink]="['/candidat/feedback', feedback.id]">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Voir
+
+                  </a>
+
+                }
+
+                @if(feedback.statut==='EN_COURS'){
+
+                  <a
+                    class="btn continue"
+                    [routerLink]="['/feedback', feedback.challengeId]">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Continuer
+
+                  </a>
+
+                }
+
+                @if(feedback.statut==='NON_SOUMIS'){
+
+                  <a
+                    class="btn start"
+                    [routerLink]="['/feedback', feedback.challengeId]">
+
+                    <i class="fa-solid fa-play"></i>
+
+                    Commencer
+
+                  </a>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
         }
 
-      }
+      </div>
 
+      <app-pagination
+        [page]="page"
+        [size]="size"
+        [totalPages]="totalPages"
+        [totalElements]="totalElements"
+        (pageChange)="changePage($event)"
+        (sizeChange)="changeSize($event)">
+
+      </app-pagination>
 
     </div>
-    <app-pagination
-      [page]="page"
-      [size]="size"
-      [totalPages]="totalPages"
-      [totalElements]="totalElements"
-      (pageChange)="changePage($event)"
-      (sizeChange)="changeSize($event)">
-
-    </app-pagination>
 
   }
 

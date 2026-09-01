@@ -1,171 +1,181 @@
 .header{
 
+  --accent:#0070ad;
+  --accent-dark:#005b8a;
+  --accent-soft:#e8f4fb;
+
+  --danger:#ef4444;
+
+  --text:#1e293b;
+  --text-light:#64748b;
+
+  --line:#eef1f6;
+
   background:white;
-
   border-radius:16px;
-
-  padding:25px 35px;
-
+  padding:22px 32px;
   display:flex;
-
   justify-content:space-between;
-
   align-items:center;
-
   margin-bottom:30px;
-
-  box-shadow:0 8px 25px rgba(0,0,0,.06);
-
+  box-shadow:0 8px 25px rgba(15,23,42,.06);
 }
 
-/**********************/
+/* ==========================================================
+GAUCHE — SALUTATION
+========================================================== */
 
 .left h2{
-
   margin:0;
-
-  font-size:26px;
-
-  color:#1e293b;
-
+  font-size:24px;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:-.01em;
 }
 
 .left span{
-
-  color:#2563eb;
-
+  color:var(--accent);
 }
 
 .left p{
-
   margin-top:8px;
-
-  color:#64748b;
-
-  font-size:14px;
-
+  color:var(--text-light);
+  font-size:13.5px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  text-transform:capitalize;
 }
 
-/**********************/
+.left p i{
+  font-size:12px;
+  color:#9aa5b8;
+}
+
+/* ==========================================================
+DROITE
+========================================================== */
 
 .right{
-
   display:flex;
-
   align-items:center;
-
-  gap:25px;
-
+  gap:20px;
 }
 
-/**********************/
+.divider{
+  width:1px;
+  height:32px;
+  background:var(--line);
+}
+
+/* ==========================================================
+NOTIFICATIONS
+========================================================== */
+
+.notification-wrapper{
+  position:relative;
+}
 
 .notification{
-
   position:relative;
-
-  width:48px;
-
-  height:48px;
-
+  width:46px;
+  height:46px;
   border:none;
-
   outline:none;
-
   cursor:pointer;
-
   border-radius:50%;
-
-  background:#eff6ff;
-
+  background:var(--accent-soft);
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
-  color:#2563eb;
-
-  font-size:20px;
-
-  transition:.25s;
-
+  color:var(--accent);
+  font-size:18px;
+  transition:background .2s, color .2s, transform .2s;
 }
 
 .notification:hover{
-
-  background:#2563eb;
-
+  background:var(--accent);
   color:white;
-
+  transform:translateY(-1px);
 }
 
-.notification_wrapper{
-  position: relative;
+.notification.active{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 0 0 4px rgba(0,112,173,.16);
 }
-
-/**********************/
 
 .badge{
-
   position:absolute;
-
-  top:-4px;
-
-  right:-4px;
-
-  width:20px;
-
+  top:-3px;
+  right:-3px;
+  min-width:20px;
   height:20px;
-
-  border-radius:50%;
-
-  background:#ef4444;
-
+  padding:0 4px;
+  border-radius:20px;
+  background:var(--danger);
   color:white;
-
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
   font-size:11px;
-
-  font-weight:600;
-
+  font-weight:700;
+  border:2px solid white;
 }
 
-/**********************/
+/* ==========================================================
+AVATAR
+========================================================== */
 
 .avatar{
-
-  width:55px;
-
-  height:55px;
-
+  width:48px;
+  height:48px;
   border-radius:50%;
-
-  background:#2563eb;
-
+  background:linear-gradient(135deg, var(--accent), var(--accent-dark));
   color:white;
-
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
-  font-weight:bold;
-
-  font-size:20px;
-
+  font-weight:700;
+  font-size:16.5px;
+  letter-spacing:.02em;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+  box-shadow:0 6px 14px rgba(0,112,173,.28);
 }
 
 .avatar:hover{
-  background:#eff6ff;
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 10px 20px rgba(0,112,173,.35);
+}
 
-  color:#2563eb;
+.avatar.active{
+  outline:2.5px solid var(--accent-soft);
+  outline-offset:3px;
+}
 
-  cursor:pointer;
+/* ==========================================================
+RESPONSIVE
+========================================================== */
+
+@media(max-width:650px){
+
+  .header{
+    padding:18px 20px;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+
+  .left h2{
+    font-size:20px;
+  }
+
+  .right{
+    gap:14px;
+  }
+
+  .divider{
+    display:none;
+  }
+
 }

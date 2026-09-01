@@ -1,6 +1,7 @@
 <aside class="sidebar">
 
-  <!-- Logo -->
+  <!-- ================= LOGO ================= -->
+
   <div class="logo">
 
     <i class="fa-solid fa-code"></i>
@@ -12,51 +13,55 @@
 
   </div>
 
-  <!-- Menu -->
+  <!-- ================= MENU ================= -->
+
   <nav class="menu">
+
+    <span class="menu-label">Navigation</span>
 
     <a
       routerLink="/candidat/feedbacks"
       routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }">
+      [routerLinkActiveOptions]="{ exact: true }"
+      title="Mes Feedbacks">
 
       <i class="fa-solid fa-comments"></i>
-
       <span>Mes Feedbacks</span>
 
     </a>
 
     <a
       routerLink="/candidat/notifications"
-      routerLinkActive="active">
+      routerLinkActive="active"
+      title="Notifications">
 
       <i class="fa-solid fa-bell"></i>
-
       <span>Notifications</span>
 
     </a>
 
     <a
       routerLink="/candidat/profile"
-      routerLinkActive="active">
+      routerLinkActive="active"
+      title="Mon Profil">
 
       <i class="fa-solid fa-user"></i>
-
       <span>Mon Profil</span>
 
     </a>
 
   </nav>
 
-  <!-- Footer -->
+  <!-- ================= FOOTER ================= -->
+
   <div class="bottom">
 
     <button
       class="logout-btn"
+      title="Déconnexion"
       (click)="logout()">
 
       <i class="fa-solid fa-right-from-bracket"></i>
-
       <span>Déconnexion</span>
 
     </button>

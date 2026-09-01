@@ -48,7 +48,7 @@
 .refresh-btn{
 
   border:none;
-  background:#2563eb;
+  background:#0070ad;
   color:white;
   padding:12px 20px;
   border-radius:12px;
@@ -106,7 +106,7 @@
 
 .total i{
 
-  background:#2563eb;
+  background:#0070ad;
 
 }
 
@@ -209,7 +209,7 @@ table{
 
 thead{
 
-  background:#0d6efd;
+  background:#0070ad;
 
 }
 
@@ -314,7 +314,7 @@ tbody tr:hover{
   padding:6px 14px;
   border-radius:30px;
   background:#dbeafe;
-  color:#2563eb;
+  color:#0070ad;
   font-size:13px;
   font-weight:600;
 
@@ -382,13 +382,13 @@ tbody tr:hover{
 .parameter{
 
   background:#dbeafe;
-  color:#2563eb;
+  color:#0070ad;
 
 }
 
 .parameter:hover{
 
-  background:#2563eb;
+  background:#0070ad;
   color:white;
 
 }

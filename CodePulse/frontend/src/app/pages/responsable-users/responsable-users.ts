@@ -63,6 +63,7 @@ export class ResponsableUsersComponent
   search = '';
 
   selectedRole = '';
+  selectedStatus = '';
 
   loading = false;
 
@@ -81,6 +82,8 @@ export class ResponsableUsersComponent
   modalError = '';
 
   showArchived = false;
+
+
 
   userForm = this.fb.nonNullable.group({
 
@@ -135,7 +138,10 @@ export class ResponsableUsersComponent
         this.page,
         this.size,
         this.search,
-        this.selectedRole || undefined
+        this.selectedRole || undefined,
+        this.selectedStatus === ''
+        ? undefined
+        : this.selectedStatus === 'true'
       )
       .subscribe({
 
@@ -187,6 +193,15 @@ export class ResponsableUsersComponent
 
     this.page = 0;
 
+    if (this.showArchived) {
+      this.loadArchivedUsers();
+    } else {
+      this.loadUsers();
+    }
+  }
+
+  onStatusChange(): void {
+    this.page = 0;
     if (this.showArchived) {
       this.loadArchivedUsers();
     } else {
@@ -621,8 +636,10 @@ export class ResponsableUsersComponent
     this.page = 0;
     this.search = '';
     this.selectedRole = '';
+    this.selectedStatus = '';
 
     this.loadArchivedUsers();
+
   }
 
   showActiveUsers(): void {
@@ -631,6 +648,7 @@ export class ResponsableUsersComponent
     this.page = 0;
     this.search = '';
     this.selectedRole = '';
+    this.selectedStatus = '';
 
     this.loadUsers();
   }

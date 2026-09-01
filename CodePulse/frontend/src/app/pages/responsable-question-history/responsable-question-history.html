@@ -24,6 +24,31 @@
   <div class="filters">
 
     <label>
+      Recherche
+      <div class="search-box">
+
+        <input
+          type="text"
+          [(ngModel)]="search"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Rechercher une question..."
+        />
+
+        @if (search) {
+          <button
+            type="button"
+            class="search-clear"
+            (click)="clearSearch()"
+          >
+            ×
+          </button>
+        }
+
+      </div>
+    </label>
+
+
+    <label>
       Action
 
       <select
@@ -35,13 +60,10 @@
         </option>
 
         @for (action of actions; track action) {
-
           <option [value]="action">
             {{ formatAction(action) }}
           </option>
-
         }
-
       </select>
 
     </label>

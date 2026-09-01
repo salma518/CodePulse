@@ -66,12 +66,8 @@
       <input
         type="text"
         [(ngModel)]="search"
-        (keyup.enter)="onSearch()"
-        [placeholder]="
-          showArchived
-            ? 'Rechercher un utilisateur archivé...'
-            : 'Rechercher par nom, prénom ou email...'
-        "
+        (input)="onSearch()"
+        placeholder="Rechercher ..."
       />
 
     </div>
@@ -100,15 +96,23 @@
 
     </select>
 
-
-    <button
-      type="button"
-      class="search-button"
-      (click)="onSearch()"
-      [disabled]="loading"
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="onStatusChange()"
+      [disabled]="showArchived"
     >
-      Rechercher
-    </button>
+      <option value="">
+        Tous les statuts
+      </option>
+      <option value="true">
+        Actifs
+      </option>
+      <option value="false">
+        Inactif
+      </option>
+    </select>
+
+
 
   </div>
 
